@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="14" markerHeight="14" orient="auto-start-reverse">
+      <path d="M 2 2 L 18 10 L 2 18" stroke="#1e1e1e" stroke-width="2.5" fill="none"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#fffce8" stroke="none"/>
+
+  <!-- Today -->
+  <text x="60" y="60" font-size="26" fill="#1e1e1e" stroke="none">How most of us use AI today</text>
+
+  <rect x="60" y="90" width="440" height="190" rx="24" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="4"/>
+  <text x="280" y="180" font-size="44" text-anchor="middle" fill="#1e1e1e" stroke="none">Write code</text>
+  <text x="280" y="228" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">AI makes it easy to generate more</text>
+
+  <line x1="510" y1="185" x2="580" y2="185" stroke="#1e1e1e" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="590" y="140" width="260" height="90" rx="20" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="720" y="196" font-size="32" text-anchor="middle" fill="#1e1e1e" stroke="none">Improve</text>
+
+  <line x1="860" y1="185" x2="920" y2="185" stroke="#999999" stroke-width="2.5" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+
+  <rect x="930" y="160" width="210" height="50" rx="16" stroke="#999999" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="1035" y="193" font-size="22" text-anchor="middle" fill="#999999" stroke="none">Maintain</text>
+  <text x="1035" y="245" font-size="20" text-anchor="middle" fill="#c92a2a" stroke="none">often skipped</text>
+
+  <line x1="60" y1="320" x2="1140" y2="320" stroke="#bbbbbb" stroke-width="2" stroke-dasharray="12 10"/>
+
+  <!-- What software needs -->
+  <text x="60" y="375" font-size="26" fill="#1e1e1e" stroke="none">What software actually needs</text>
+
+  <rect x="60" y="500" width="220" height="70" rx="18" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="170" y="545" font-size="28" text-anchor="middle" fill="#1e1e1e" stroke="none">Write code</text>
+
+  <line x1="290" y1="535" x2="360" y2="535" stroke="#1e1e1e" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="460" width="300" height="150" rx="22" fill="#ffec99" stroke="#1e1e1e" stroke-width="3.5"/>
+  <text x="520" y="527" font-size="36" text-anchor="middle" fill="#1e1e1e" stroke="none">Improve</text>
+  <text x="520" y="567" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">refactor, test, review</text>
+
+  <line x1="680" y1="535" x2="750" y2="535" stroke="#1e1e1e" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="760" y="410" width="380" height="250" rx="26" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="4"/>
+  <text x="950" y="512" font-size="48" text-anchor="middle" fill="#1e1e1e" stroke="none">Maintain</text>
+  <text x="950" y="560" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">fix, upgrade, document,</text>
+  <text x="950" y="592" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">and own it for years</text>
+
+  <path d="M 840 664 C 800 715, 530 715, 522 622" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 508 640 L 522 620 L 537 639" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="680" y="732" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">repeat</text>
+</svg>
