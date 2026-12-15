@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { SiteMetadata } from "../config";
+import { SiteMetadata, Topmate } from "../config";
 
 export const GET: APIRoute = async ({ site }) => {
   const siteUrl =
@@ -144,6 +144,9 @@ export const GET: APIRoute = async ({ site }) => {
   lines.push("");
   lines.push(
     `- [Work with Me](${siteUrl}/work-with-me): Collaboration and consulting services`,
+  );
+  lines.push(
+    `- [Book a 1:1 session on Topmate](${Topmate.url}): ${Topmate.summary}`,
   );
   lines.push("");
 
