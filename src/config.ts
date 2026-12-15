@@ -66,6 +66,11 @@ export const SiteMetadata = {
       icon: "mdi:youtube",
     },
     {
+      name: "Playful Programming Podcast",
+      link: "https://www.youtube.com/@PlayfulProgrammingPodcast",
+      icon: "mdi:podcast",
+    },
+    {
       name: "Bluesky",
       link: "https://bsky.app/profile/santoshyadav.dev",
       icon: "bluesky",
