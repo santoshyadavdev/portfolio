@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Img from "../components/img.astro";
-import { FeaturedSVG, SiteMetadata, HeroRoles } from "../config";
+import { FeaturedSVG, SiteMetadata, HeroRoles, Topmate } from "../config";
 
 const rolesJson = JSON.stringify(HeroRoles);
 const longestRole = HeroRoles.reduce(
@@ -90,19 +90,39 @@ const longestRole = HeroRoles.reduce(
           developer success and empowering the next generation of developers.
         </p>
 
-        <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+        <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-center">
           <a
             href={import.meta.env.BASE_URL + "work-with-me"}
-            class="cta-press inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-accent-700 hover:bg-accent-800 text-white font-semibold text-base focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+            class="cta-press whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-accent-700 hover:bg-accent-800 text-white font-semibold text-base focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
           >
             Work with Me
             <Icon name="mdi:arrow-right" class="w-5 h-5" />
           </a>
           <a
             href={import.meta.env.BASE_URL + "contact"}
-            class="cta-press inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 hover:border-accent-500 dark:hover:border-accent-500 font-semibold text-base focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+            class="cta-press whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 hover:border-accent-500 dark:hover:border-accent-500 font-semibold text-base focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
           >
             Get in Touch
+          </a>
+          <a
+            href={import.meta.env.BASE_URL + "contact?topic=speaking"}
+            class="cta-press whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 hover:border-accent-500 dark:hover:border-accent-500 font-semibold text-base focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          >
+            <Icon name="mdi:microphone" class="w-5 h-5" aria-hidden="true" />
+            Invite me to speak
+          </a>
+          <a
+            href={Topmate.url}
+            target="_blank"
+            rel="noopener"
+            class="cta-press whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 hover:border-accent-500 dark:hover:border-accent-500 font-semibold text-base focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+          >
+            <Icon
+              name="mdi:calendar-clock"
+              class="w-5 h-5"
+              aria-hidden="true"
+            />
+            Book a 1:1 session
           </a>
         </div>
 
@@ -110,11 +130,22 @@ const longestRole = HeroRoles.reduce(
           class="mt-6 text-sm text-stone-400 dark:text-stone-500"
           x-data="{ isMac: navigator.platform.toUpperCase().includes('MAC') }"
         >
-          <kbd
-            class="px-1.5 py-0.5 text-xs font-normal bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-600 rounded"
-            x-text="isMac ? '⌘ K' : 'Ctrl K'">⌘ K</kbd
+          <span class="touch:hidden">
+            <kbd
+              class="px-1.5 py-0.5 text-xs font-normal bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-600 rounded"
+              x-text="isMac ? '⌘ K' : 'Ctrl K'">⌘ K</kbd
+            >
+            opens the command center
+          </span>
+          <button
+            type="button"
+            x-cloak
+            @click="$dispatch('open-command-center')"
+            class="hidden touch:inline-flex items-center gap-2 min-h-11 text-stone-600 dark:text-stone-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 rounded"
           >
-          opens the command center
+            <Icon name="mdi:magnify" class="w-4 h-4" />
+            Tap to open the command center
+          </button>
         </p>
       </div>
 

@@ -66,9 +66,24 @@ export const SiteMetadata = {
       icon: "mdi:youtube",
     },
     {
+      name: "Playful Programming Podcast",
+      link: "https://www.youtube.com/@PlayfulProgrammingPodcast",
+      icon: "mdi:podcast",
+    },
+    {
+      name: "Topmate",
+      link: "https://topmate.io/santoshyadavdev",
+      icon: "mdi:calendar-clock",
+    },
+    {
       name: "Bluesky",
       link: "https://bsky.app/profile/santoshyadav.dev",
       icon: "bluesky",
+    },
+    {
+      name: "Instagram",
+      link: "https://www.instagram.com/santoshyadav.dev/",
+      icon: "mdi:instagram",
     },
     {
       name: "Twitter",
@@ -77,6 +92,12 @@ export const SiteMetadata = {
     },
   ],
   buildTime: new Date(),
+};
+
+export const Topmate = {
+  url: "https://topmate.io/santoshyadavdev",
+  summary:
+    "Book 1:1 video calls and priority DMs with Santosh on Topmate: open source contributions (free), getting into DevRel, conference talk and CFP reviews, career mentorship, monorepo and architecture reviews, and AI adoption for engineering teams.",
 };
 
 export const HeroRoles = [
@@ -106,6 +127,8 @@ export const NavigationLinks = [
 
 export const SecondaryNavigationLinks = [
   { name: "My Journey", href: "about" },
+  { name: "Activity Journal", href: "activities" },
+  { name: "People I've Met", href: "people" },
   { name: "My Podcast", href: "my-podcast" },
   { name: "Appearances", href: "appearances" },
   { name: "Calendar", href: "calendar" },

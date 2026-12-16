@@ -2,7 +2,7 @@
 import type { Frontmatter } from "../config";
 import type { WithContext, Service } from "schema-dts";
 import { Icon } from "astro-icon/components";
-import { SiteMetadata, HeroRoles } from "../config";
+import { SiteMetadata, HeroRoles, Topmate } from "../config";
 import Base from "../layouts/base.astro";
 import PageHero from "../components/pagehero.astro";
 
@@ -79,10 +79,19 @@ const jsonLd: WithContext<Service> = {
     "Team Training",
   ],
   areaServed: "Worldwide",
-  availableChannel: {
-    "@type": "ServiceChannel",
-    serviceUrl: "https://santoshyadav.dev/contact",
-  },
+  availableChannel: [
+    {
+      "@type": "ServiceChannel",
+      name: "Contact form",
+      serviceUrl: "https://santoshyadav.dev/contact",
+    },
+    {
+      "@type": "ServiceChannel",
+      name: "Book a 1:1 session on Topmate",
+      description: Topmate.summary,
+      serviceUrl: Topmate.url,
+    },
+  ],
 };
 ---
 
@@ -163,16 +172,33 @@ const jsonLd: WithContext<Service> = {
             Ready to collaborate?
           </h2>
           <p class="mt-2 text-lg text-stone-600 dark:text-stone-300">
-            Let's talk about your project and find out how I can help.
+            Let's talk about your project and find out how I can help. For
+            mentoring, talk reviews or architecture advice, you can book a 1:1
+            session directly on Topmate.
           </p>
         </div>
-        <a
-          href={import.meta.env.BASE_URL + "contact"}
-          class="cta-press inline-flex items-center justify-center gap-2 px-6 py-3 shrink-0 rounded-lg text-white bg-accent-700 hover:bg-accent-800 font-semibold text-base"
-        >
-          Get in Touch
-          <Icon name="mdi:arrow-right" class="w-5 h-5" />
-        </a>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a
+            href={import.meta.env.BASE_URL + "contact"}
+            class="cta-press inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-white bg-accent-700 hover:bg-accent-800 font-semibold text-base"
+          >
+            Get in Touch
+            <Icon name="mdi:arrow-right" class="w-5 h-5" />
+          </a>
+          <a
+            href={Topmate.url}
+            target="_blank"
+            rel="noopener"
+            class="cta-press inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 hover:border-accent-500 dark:hover:border-accent-500 font-semibold text-base"
+          >
+            <Icon
+              name="mdi:calendar-clock"
+              class="w-5 h-5"
+              aria-hidden="true"
+            />
+            Book a 1:1 session
+          </a>
+        </div>
       </div>
     </section>
   </main>
