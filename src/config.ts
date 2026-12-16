@@ -81,6 +81,11 @@ export const SiteMetadata = {
       icon: "bluesky",
     },
     {
+      name: "Instagram",
+      link: "https://www.instagram.com/santoshyadav.dev/",
+      icon: "mdi:instagram",
+    },
+    {
       name: "Twitter",
       link: "https://twitter.com/santoshyadavdev",
       icon: "mdi:twitter",
