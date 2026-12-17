@@ -1,6 +1,88 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@plugin "@tailwindcss/forms";
 
-/* Enable class-based dark mode (mirrors the old tailwind.config.cjs darkMode: "class") */
+/*
+ * Tailwind v4 no longer reads tailwind.config.cjs, so the theme that lived
+ * there (accent scale, font families, touch variant, prose tweak) is defined
+ * here in CSS. @tailwindcss/forms is intentionally not loaded: the v3 config
+ * never enabled it, and it restyles every form control.
+ */
+
+/* Class-based dark mode (v3: darkMode: "class") */
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Styles that only apply on touch screens */
+@custom-variant touch (@media (pointer: coarse));
+
+@theme {
+  --color-accent-50: #f1f7f4;
+  --color-accent-100: #e2ece6;
+  --color-accent-200: #c6dccd;
+  --color-accent-300: #9cc7ad;
+  --color-accent-400: #71a888;
+  --color-accent-500: #4d8a68;
+  --color-accent-600: #3a7054;
+  --color-accent-700: #2f5d46;
+  --color-accent-800: #274b39;
+  --color-accent-900: #1f3d2f;
+  --color-accent-950: #10251b;
+
+  --font-display: Spectral, Georgia, "Times New Roman", serif;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+/*
+ * v3 defaults that v4 changed. Kept so existing markup renders as before:
+ * borders default to gray-200 (v4: currentColor), placeholders to gray-400,
+ * and buttons show a pointer cursor.
+ */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Inline code inside prose headings inherits the heading style (v3 typography config) */
+.prose
+  :where(h1, h2, h3, h4, h5, h6)
+  :where(code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-weight: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
+}
+
+.prose
+  :where(h1, h2, h3, h4, h5, h6)
+  :where(code):not(
+    :where([class~="not-prose"], [class~="not-prose"] *)
+  )::before,
+.prose
+  :where(h1, h2, h3, h4, h5, h6)
+  :where(code):not(
+    :where([class~="not-prose"], [class~="not-prose"] *)
+  )::after {
+  content: none;
+}

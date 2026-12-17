@@ -276,16 +276,20 @@ const { frontmatter } = Astro.props;
         color: #f1f7f4;
       }
 
-      h1,
-      h2,
-      h3,
-      h4 {
-        font-family: "Spectral", Georgia, serif;
-        letter-spacing: -0.01em;
-      }
+      /* Element defaults live in the base layer so Tailwind utilities
+         (font-sans, tracking-*, ...) still override them, as in v3. */
+      @layer base {
+        h1,
+        h2,
+        h3,
+        h4 {
+          font-family: "Spectral", Georgia, serif;
+          letter-spacing: -0.01em;
+        }
 
-      kbd {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
+        kbd {
+          font-family: "JetBrains Mono", ui-monospace, monospace;
+        }
       }
 
       body .accordion__header {

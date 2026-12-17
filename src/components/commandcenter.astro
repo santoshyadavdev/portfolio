@@ -41,7 +41,7 @@ import { Icon } from "astro-icon/components";
       >
         <Icon
           name="mdi:magnify"
-          class="w-5 h-5 text-stone-400 dark:text-stone-500 flex-shrink-0"
+          class="w-5 h-5 text-stone-400 dark:text-stone-500 shrink-0"
         />
         <input
           type="text"
@@ -49,7 +49,7 @@ import { Icon } from "astro-icon/components";
           x-model="query"
           @input="onSearchInput()"
           placeholder="Search or type a command..."
-          class="w-full px-3 py-4 bg-transparent text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none text-base"
+          class="w-full px-3 py-4 bg-transparent text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 focus:outline-hidden text-base"
           autocomplete="off"
           spellcheck="false"
           aria-label="Search or type a command"
@@ -64,7 +64,7 @@ import { Icon } from "astro-icon/components";
           @click="close()"
           @keydown.enter.stop
           aria-label="Close command center"
-          class="hidden touch:flex items-center justify-center w-11 h-11 -mr-3 flex-shrink-0 text-stone-500 dark:text-stone-400"
+          class="hidden touch:flex items-center justify-center w-11 h-11 -mr-3 shrink-0 text-stone-500 dark:text-stone-400"
         >
           <Icon name="mdi:close" class="w-5 h-5" />
         </button>
@@ -154,7 +154,7 @@ import { Icon } from "astro-icon/components";
                     </div>
 
                     <!-- Type Badge -->
-                    <div x-show="item.type" class="flex-shrink-0">
+                    <div x-show="item.type" class="shrink-0">
                       <span
                         class="text-xs px-2 py-0.5 rounded-full"
                         :class="getTypeBadgeClass(item.type)"
@@ -197,7 +197,7 @@ import { Icon } from "astro-icon/components";
                         >
                         </div>
                       </div>
-                      <div x-show="item.shortcut" class="flex-shrink-0">
+                      <div x-show="item.shortcut" class="shrink-0">
                         <kbd
                           class="text-xs px-1.5 py-0.5 bg-stone-100 dark:bg-stone-700 text-stone-500 dark:text-stone-400 rounded"
                           x-text="item.shortcut"></kbd>
