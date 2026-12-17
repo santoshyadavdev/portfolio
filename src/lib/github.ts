@@ -107,6 +107,8 @@ async function fetchSponsors(): Promise<SponsorsResult> {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "application/json",
+          // GitHub rejects API requests without a User-Agent; Workers fetch sends none.
+          "User-Agent": "santoshyadav-portfolio",
         },
         body: JSON.stringify({
           query,
@@ -121,10 +123,18 @@ async function fetchSponsors(): Promise<SponsorsResult> {
         return { sponsors: [], totalMonthlyAmount: 0 };
       }
 
-      const data = (await response.json()) as { data: ViewerData };
+      const data = (await response.json()) as {
+        data?: ViewerData;
+        errors?: { message: string }[];
+      };
 
       if (!data.data?.viewer?.sponsorshipsAsSponsor) {
-        console.error("Unexpected API response structure");
+        // GraphQL reports problems such as a missing token scope as
+        // errors with HTTP 200, so log them to make the cause visible.
+        console.error(
+          "Unexpected GitHub API response:",
+          data.errors?.map((e) => e.message).join("; ") ?? "no data",
+        );
         return { sponsors: [], totalMonthlyAmount: 0 };
       }
 

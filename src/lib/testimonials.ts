@@ -42,6 +42,8 @@ async function fetchTestimonialIssues(): Promise<GitHubIssue[] | null> {
 
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
+    // GitHub rejects API requests without a User-Agent; Workers fetch sends none.
+    "User-Agent": "santoshyadav-portfolio",
   };
 
   if (token) {
@@ -243,6 +245,8 @@ async function fetchTestimonials(): Promise<Testimonial[]> {
   const token = GITHUB_TOKEN;
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
+    // GitHub rejects API requests without a User-Agent; Workers fetch sends none.
+    "User-Agent": "santoshyadav-portfolio",
   };
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
