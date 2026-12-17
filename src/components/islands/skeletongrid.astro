@@ -1,0 +1,26 @@
+---
+// Placeholder shown while a server island loads its live data.
+export interface Props {
+  count?: number;
+  label: string;
+  class?: string;
+}
+
+const { count = 3, label, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={[
+    "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+    className,
+  ]}
+  role="status"
+  aria-busy="true"
+  aria-label={label}
+>
+  {
+    Array.from({ length: count }).map(() => (
+      <div class="h-64 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 animate-pulse motion-reduce:animate-none" />
+    ))
+  }
+</div>

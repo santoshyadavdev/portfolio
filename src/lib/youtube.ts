@@ -1,5 +1,8 @@
+import { YOUTUBE_API_KEY } from "astro:env/server";
+import { cached, nonEmpty } from "./cache";
+
 const YOUTUBE_API_BASE_URL = "https://www.googleapis.com/youtube/v3";
-const YOUTUBE_UPLOADS_PLAYLIST_ID = "UUhvYTafHRgXKb0VbYGeG0nw";
+export const YOUTUBE_UPLOADS_PLAYLIST_ID = "UUhvYTafHRgXKb0VbYGeG0nw";
 export const YOUTUBE_TALKS_PLAYLIST_ID = "PLIcBJ5O4Mr10rK4Fv4uetG4mzn31Pw2oL";
 export const YOUTUBE_APPEARANCES_PLAYLIST_ID =
   "PLIcBJ5O4Mr13bjMp3C8b16J2GoN3FSDVH";
@@ -114,11 +117,23 @@ export function getChannelVideos(limit?: number) {
   return getPlaylistVideos(YOUTUBE_UPLOADS_PLAYLIST_ID, limit);
 }
 
-export async function getPlaylistVideos(
+/** Fetches playlist videos at request time, cached at the edge for an hour. */
+export function getPlaylistVideos(
   playlistId: string,
   limit?: number,
 ): Promise<YouTubeVideo[]> {
-  const apiKey = import.meta.env.YOUTUBE_API_KEY;
+  return cached(
+    `youtube:playlist:${playlistId}:${limit ?? "all"}`,
+    () => fetchPlaylistVideos(playlistId, limit),
+    { ttl: 60 * 60, shouldCache: nonEmpty },
+  );
+}
+
+async function fetchPlaylistVideos(
+  playlistId: string,
+  limit?: number,
+): Promise<YouTubeVideo[]> {
+  const apiKey = YOUTUBE_API_KEY;
   const normalizedLimit =
     typeof limit === "number" && limit > 0 ? Math.floor(limit) : undefined;
 

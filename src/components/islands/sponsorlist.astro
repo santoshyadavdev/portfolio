@@ -1,0 +1,37 @@
+---
+// Server island: renders GitHub sponsorships at request time.
+import SponsorCard from "../sponsorcard.astro";
+import { ISLAND_CACHE_CONTROL } from "../../lib/cache";
+import { getSponsors } from "../../lib/github";
+
+const { sponsors, totalMonthlyAmount } = await getSponsors();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
+---
+
+{
+  sponsors.length > 0 ? (
+    <>
+      <div class="mb-8 text-center">
+        <h2 class="text-2xl font-semibold text-stone-900 dark:text-stone-100">
+          Total Monthly Support: ${totalMonthlyAmount}
+        </h2>
+      </div>
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sponsors.map((sponsor) => (
+          <SponsorCard
+            login={sponsor.login}
+            name={sponsor.name}
+            avatarUrl={sponsor.avatarUrl}
+            url={sponsor.url}
+          />
+        ))}
+      </div>
+    </>
+  ) : (
+    <div class="mt-6 text-center py-12">
+      <p class="text-base text-stone-500 dark:text-stone-400">
+        No sponsors to display at this time.
+      </p>
+    </div>
+  )
+}

@@ -3,8 +3,9 @@ import type { Frontmatter } from "../config";
 import { SiteMetadata } from "../config";
 import Base from "../layouts/base.astro";
 import PageHero from "../components/pagehero.astro";
-import VideoCard from "../components/videocard.astro";
-import { getChannelVideos } from "../lib/youtube";
+import VideoGrid from "../components/islands/videogrid.astro";
+import SkeletonGrid from "../components/islands/skeletongrid.astro";
+import { YOUTUBE_UPLOADS_PLAYLIST_ID } from "../lib/youtube";
 
 const frontmatter: Frontmatter = {
   title: "Videos",
@@ -13,8 +14,6 @@ const frontmatter: Frontmatter = {
   socialImage: "../images/santosh-og.jpg",
   publishDate: SiteMetadata.buildTime,
 };
-
-const videos = await getChannelVideos(6);
 ---
 
 <Base frontmatter={frontmatter}>
@@ -33,21 +32,14 @@ const videos = await getChannelVideos(6);
     data-pagefind-meta={`title:${frontmatter.title}`}
   >
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      {
-        videos.length > 0 ? (
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {videos.map((video) => (
-              <VideoCard video={video} />
-            ))}
-          </div>
-        ) : (
-          <div class="mt-6 text-center py-12">
-            <p class="text-base text-stone-500 dark:text-stone-400">
-              No videos to display yet.
-            </p>
-          </div>
-        )
-      }
+      <VideoGrid
+        server:defer
+        playlistId={YOUTUBE_UPLOADS_PLAYLIST_ID}
+        limit={6}
+        emptyMessage="No videos to display yet."
+      >
+        <SkeletonGrid slot="fallback" count={6} label="Loading videos" />
+      </VideoGrid>
     </div>
   </main>
 </Base>

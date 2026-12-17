@@ -1,3 +1,6 @@
+import { TWITTER_BEARER_TOKEN, YOUTUBE_API_KEY } from "astro:env/server";
+import { cached } from "./cache";
+
 // Social statistics fetcher for displaying follower/subscriber counts
 // Follows patterns established in bluesky.ts and github.ts
 
@@ -131,7 +134,7 @@ async function getGitHubFollowerCount(): Promise<number | null> {
  * @returns Subscriber count or null if API key missing or on failure
  */
 async function getYouTubeSubscriberCount(): Promise<number | null> {
-  const apiKey = import.meta.env.YOUTUBE_API_KEY;
+  const apiKey = YOUTUBE_API_KEY;
 
   if (!apiKey) {
     // Silently skip if no API key - this is expected in many environments
@@ -183,7 +186,7 @@ async function getYouTubeSubscriberCount(): Promise<number | null> {
  * @returns Follower count or null if bearer token missing or on failure
  */
 async function getTwitterFollowerCount(): Promise<number | null> {
-  const bearerToken = import.meta.env.TWITTER_BEARER_TOKEN;
+  const bearerToken = TWITTER_BEARER_TOKEN;
 
   if (!bearerToken) {
     // Silently skip if no bearer token - this is expected in many environments
@@ -234,7 +237,14 @@ async function getTwitterFollowerCount(): Promise<number | null> {
  *
  * @returns Combined social stats object
  */
-export async function getSocialStats(): Promise<SocialStats> {
+export function getSocialStats(): Promise<SocialStats> {
+  return cached("social:stats", fetchSocialStats, {
+    ttl: 6 * 60 * 60,
+    shouldCache: (stats) => Object.keys(stats).length > 0,
+  });
+}
+
+async function fetchSocialStats(): Promise<SocialStats> {
   const [bluesky, github, youtube, twitter] = await Promise.all([
     getBlueskyFollowerCount(),
     getGitHubFollowerCount(),

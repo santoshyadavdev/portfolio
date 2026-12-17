@@ -1,0 +1,28 @@
+---
+// Server island: renders recent Bluesky posts at request time.
+import BlueskyPost from "../blueskypost.astro";
+import { ISLAND_CACHE_CONTROL } from "../../lib/cache";
+import { getBlueskyPosts } from "../../lib/bluesky";
+
+const posts = await getBlueskyPosts();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
+---
+
+{
+  posts.length > 0 ? (
+    <div class="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {posts.map((post) => (
+        <BlueskyPost post={post} />
+      ))}
+    </div>
+  ) : (
+    <div class="mt-6 text-center py-12">
+      <p class="text-base text-stone-500 dark:text-stone-400">
+        No posts to display at this time.
+      </p>
+      <p class="text-sm text-stone-500 dark:text-stone-500 mt-2">
+        Check back later for updates from Bluesky.
+      </p>
+    </div>
+  )
+}

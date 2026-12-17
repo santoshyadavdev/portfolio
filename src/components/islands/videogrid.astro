@@ -1,0 +1,36 @@
+---
+// Server island: renders YouTube playlist videos at request time.
+import VideoCard from "../videocard.astro";
+import { ISLAND_CACHE_CONTROL } from "../../lib/cache";
+import { getPlaylistVideos } from "../../lib/youtube";
+
+export interface Props {
+  playlistId: string;
+  limit?: number;
+  emptyMessage: string;
+  class?: string;
+}
+
+const { playlistId, limit, emptyMessage, class: className = "" } = Astro.props;
+const videos = await getPlaylistVideos(playlistId, limit);
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
+---
+
+{
+  videos.length > 0 ? (
+    <div
+      class:list={[
+        "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6",
+        className,
+      ]}
+    >
+      {videos.map((video) => (
+        <VideoCard video={video} />
+      ))}
+    </div>
+  ) : (
+    <div class:list={["text-center py-12", className]}>
+      <p class="text-base text-stone-500 dark:text-stone-400">{emptyMessage}</p>
+    </div>
+  )
+}

@@ -1,12 +1,11 @@
 ---
-import type { NewsletterItem } from "../lib/newsletter";
+// Server island on the home page: fetches the latest issue at request time.
 import { Icon } from "astro-icon/components";
+import { ISLAND_CACHE_CONTROL } from "../lib/cache";
+import { getNewsletterItems } from "../lib/newsletter";
 
-export interface Props {
-  items: NewsletterItem[];
-}
-
-const { items } = Astro.props;
+const items = await getNewsletterItems();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
 
 const featured = items[0];
 ---

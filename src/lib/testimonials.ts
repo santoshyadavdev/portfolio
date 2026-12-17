@@ -1,3 +1,6 @@
+import { GITHUB_TOKEN } from "astro:env/server";
+import { cached } from "./cache";
+
 export interface SocialLink {
   platform: string;
   url: string;
@@ -35,7 +38,7 @@ interface GitHubIssue {
 // Returns the issues array on success (possibly empty), or null when the
 // request fails, so callers can distinguish "no testimonials" from an outage.
 async function fetchTestimonialIssues(): Promise<GitHubIssue[] | null> {
-  const token = import.meta.env.GITHUB_TOKEN;
+  const token = GITHUB_TOKEN;
 
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -216,7 +219,17 @@ const FALLBACK_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-export async function getTestimonials(): Promise<Testimonial[]> {
+/** Testimonials are cached for six hours; the fallback list is never cached. */
+export function getTestimonials(): Promise<Testimonial[]> {
+  return cached("github:testimonials", fetchTestimonials, {
+    ttl: 6 * 60 * 60,
+    shouldCache: (value) => value !== FALLBACK_TESTIMONIALS,
+    revive: (value) =>
+      value.map((t) => ({ ...t, createdAt: new Date(t.createdAt) })),
+  });
+}
+
+async function fetchTestimonials(): Promise<Testimonial[]> {
   const issues = await fetchTestimonialIssues();
   // Only fall back on a fetch failure (null). A successful empty result means
   // there are genuinely no testimonials to show.
@@ -227,7 +240,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     return [];
   }
 
-  const token = import.meta.env.GITHUB_TOKEN;
+  const token = GITHUB_TOKEN;
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
   };

@@ -1,0 +1,57 @@
+---
+// Server island: renders newsletter issues from the Beehiiv RSS feed at request time.
+import NewsletterCard from "../newslettercard.astro";
+import { SiteMetadata } from "../../config";
+import { ISLAND_CACHE_CONTROL } from "../../lib/cache";
+import { getNewsletterItems } from "../../lib/newsletter";
+
+export interface Props {
+  description: string;
+}
+
+const { description } = Astro.props;
+const items = await getNewsletterItems();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
+---
+
+{
+  items.length > 0 ? (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {items.map((item) => (
+        <NewsletterCard item={item} />
+      ))}
+    </div>
+  ) : (
+    <div class="mt-6 text-center py-12">
+      <p class="text-base text-stone-500 dark:text-stone-400">
+        No newsletter issues to display at this time.
+      </p>
+      <p class="text-sm text-stone-500 dark:text-stone-500 mt-2">
+        Check back later or subscribe to be notified of new issues.
+      </p>
+    </div>
+  )
+}
+
+{
+  items.length > 0 && (
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Newsletter",
+        description,
+        url: `${SiteMetadata.author.url}/newsletter`,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: item.link,
+          name: item.title,
+        })),
+      })}
+    />
+  )
+}

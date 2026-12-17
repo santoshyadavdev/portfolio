@@ -1,13 +1,12 @@
 ---
-import type { Testimonial } from "../lib/testimonials";
+// Server island on the home page: fetches testimonials at request time.
 import { Icon } from "astro-icon/components";
 import TestimonialCard from "./testimonialcard.astro";
+import { ISLAND_CACHE_CONTROL } from "../lib/cache";
+import { getTestimonials } from "../lib/testimonials";
 
-export interface Props {
-  testimonials: Testimonial[];
-}
-
-const { testimonials } = Astro.props;
+const testimonials = await getTestimonials();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
 
 const displayTestimonials = testimonials.slice(0, 3);
 ---

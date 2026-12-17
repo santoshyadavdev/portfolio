@@ -1,0 +1,33 @@
+---
+// Server island: renders testimonials from GitHub issues at request time.
+import TestimonialCard from "../testimonialcard.astro";
+import { ISLAND_CACHE_CONTROL } from "../../lib/cache";
+import { getTestimonials } from "../../lib/testimonials";
+
+const testimonials = await getTestimonials();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
+---
+
+{
+  testimonials.length > 0 ? (
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {testimonials.map((testimonial) => (
+        <TestimonialCard
+          id={testimonial.id}
+          quote={testimonial.quote}
+          authorLogin={testimonial.authorLogin}
+          authorName={testimonial.authorName}
+          authorAvatarUrl={testimonial.authorAvatarUrl}
+          socialLinks={testimonial.socialLinks}
+          createdAt={testimonial.createdAt}
+        />
+      ))}
+    </div>
+  ) : (
+    <div class="mt-6 text-center py-12">
+      <p class="text-base text-stone-500 dark:text-stone-400">
+        No testimonials to display at this time.
+      </p>
+    </div>
+  )
+}
