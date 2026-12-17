@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Img from "../components/img.astro";
-import { FeaturedSVG, SiteMetadata, HeroRoles, Topmate } from "../config";
+import { HeroPhoto, SiteMetadata, HeroRoles, Topmate } from "../config";
 
 const rolesJson = JSON.stringify(HeroRoles);
 const longestRole = HeroRoles.reduce(
@@ -154,9 +154,11 @@ const longestRole = HeroRoles.reduce(
           class="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 overflow-hidden"
         >
           <Img
-            class="w-full h-64 sm:h-80 lg:h-96 object-cover object-top"
-            src={FeaturedSVG}
-            alt="Illustrated portrait of Santosh Yadav"
+            class="w-full h-64 sm:h-80 lg:h-96 object-cover object-[50%_60%]"
+            src={HeroPhoto}
+            alt="Santosh Yadav on a beach at sunset"
+            width={900}
+            height={752}
             loading="eager"
             fetchpriority="high"
           />
