@@ -56,6 +56,21 @@ export const POST: APIRoute = async ({ request }) => {
     const senderEmail = AUTOSEND_FROM_EMAIL;
     const turnstileSecret = TURNSTILE_SECRET_KEY;
 
+    // Fail closed: never deliver mail without captcha verification in
+    // production. Local dev may run without a Turnstile secret.
+    if (!turnstileSecret && !import.meta.env.DEV) {
+      console.error(
+        "Missing TURNSTILE_SECRET_KEY: refusing to send without captcha verification",
+      );
+      return new Response(
+        JSON.stringify({ error: "Server configuration error" }),
+        {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
+
     // Verify Turnstile captcha token
     if (turnstileSecret && turnstileToken) {
       const turnstileResponse = await fetch(
