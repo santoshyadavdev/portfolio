@@ -1,3 +1,5 @@
+import { cached, nonEmpty } from "./cache";
+
 // Raw API response interfaces for Bluesky's app.bsky.feed.getAuthorFeed
 
 interface BlueskyAuthor {
@@ -188,7 +190,17 @@ function transformPost(feedItem: BlueskyFeedItem): BlueskyPost {
  *
  * @returns Array of processed BlueskyPost objects or empty array on failure
  */
-export async function getBlueskyPosts(): Promise<BlueskyPost[]> {
+/** Bluesky posts are cached for 15 minutes. */
+export function getBlueskyPosts(): Promise<BlueskyPost[]> {
+  return cached("bluesky:posts", fetchBlueskyPosts, {
+    ttl: 15 * 60,
+    shouldCache: nonEmpty,
+    revive: (posts) =>
+      posts.map((post) => ({ ...post, createdAt: new Date(post.createdAt) })),
+  });
+}
+
+async function fetchBlueskyPosts(): Promise<BlueskyPost[]> {
   const actor = "santoshyadav.dev";
   const limit = 30; // Fetch extra to account for filtering
 

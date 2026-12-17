@@ -3,8 +3,8 @@ import type { Frontmatter } from "../config";
 import { SiteMetadata } from "../config";
 import Base from "../layouts/base.astro";
 import PageHero from "../components/pagehero.astro";
-import TestimonialCard from "../components/testimonialcard.astro";
-import { getTestimonials } from "../lib/testimonials";
+import TestimonialList from "../components/islands/testimoniallist.astro";
+import SkeletonGrid from "../components/islands/skeletongrid.astro";
 
 const frontmatter: Frontmatter = {
   title: "Testimonials",
@@ -13,8 +13,6 @@ const frontmatter: Frontmatter = {
   socialImage: "../images/santosh-og.jpg",
   publishDate: SiteMetadata.buildTime,
 };
-
-const testimonials = await getTestimonials();
 ---
 
 <Base frontmatter={frontmatter}>
@@ -28,29 +26,9 @@ const testimonials = await getTestimonials();
   </header>
   <main class="bg-white dark:bg-stone-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      {
-        testimonials.length > 0 ? (
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((testimonial) => (
-              <TestimonialCard
-                id={testimonial.id}
-                quote={testimonial.quote}
-                authorLogin={testimonial.authorLogin}
-                authorName={testimonial.authorName}
-                authorAvatarUrl={testimonial.authorAvatarUrl}
-                socialLinks={testimonial.socialLinks}
-                createdAt={testimonial.createdAt}
-              />
-            ))}
-          </div>
-        ) : (
-          <div class="mt-6 text-center py-12">
-            <p class="text-base text-stone-500 dark:text-stone-400">
-              No testimonials to display at this time.
-            </p>
-          </div>
-        )
-      }
+      <TestimonialList server:defer>
+        <SkeletonGrid slot="fallback" label="Loading testimonials" />
+      </TestimonialList>
     </div>
   </main>
 </Base>

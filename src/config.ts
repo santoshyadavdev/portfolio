@@ -110,6 +110,7 @@ export const HeroRoles = [
 export const Logo = "../images/santosh-og.jpg";
 export const LogoImage = "../images/astro/full-logo-light.png";
 export const FeaturedSVG = "../images/svg/undraw/santosh_yadav.svg";
+export const HeroPhoto = "../images/santosh-speaking.jpg";
 export const DefaultSVG = "../images/svg/undraw/undraw_my_feed.svg";
 export const DefaultImage = "../images/undraw/undraw_my_feed.png";
 
@@ -131,7 +132,6 @@ export const SecondaryNavigationLinks = [
   { name: "People I've Met", href: "people" },
   { name: "My Podcast", href: "my-podcast" },
   { name: "Appearances", href: "appearances" },
-  { name: "Calendar", href: "calendar" },
   { name: "Course", href: "course/angular-getting-started" },
   { name: "Open Source Support", href: "sponsors" },
 ];

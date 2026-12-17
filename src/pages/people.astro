@@ -88,14 +88,14 @@ const alphabet = Array.from({ length: 26 }, (_, index) =>
               type="search"
               x-model.debounce.150ms="query"
               placeholder="Search people by name or expertise..."
-              class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder-stone-500 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder-stone-400"
+              class="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder-stone-500 focus:border-transparent focus:outline-hidden focus:ring-2 focus:ring-accent-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder-stone-400"
             />
             <button
               type="button"
               x-show="query || activeLetter"
               x-cloak
               @click="clearFilters()"
-              class="shrink-0 rounded-lg border border-stone-300 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+              class="shrink-0 rounded-lg border border-stone-300 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-stone-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-600 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
             >
               Clear filters
             </button>
@@ -120,7 +120,7 @@ const alphabet = Array.from({ length: 26 }, (_, index) =>
                     aria-label={`Show people whose names start with ${letter}`}
                     :aria-pressed={`activeLetter === '${letter}'`}
                     @click={`activeLetter = activeLetter === '${letter}' ? '' : '${letter}'`}
-                    class="h-10 min-w-10 rounded-md border border-stone-300 bg-white px-2 text-sm font-medium text-stone-700 hover:border-accent-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                    class="h-10 min-w-10 rounded-md border border-stone-300 bg-white px-2 text-sm font-medium text-stone-700 hover:border-accent-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-600 disabled:cursor-not-allowed disabled:opacity-40 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200"
                     :class={`{ 'bg-accent-700 text-white dark:bg-accent-700': activeLetter === '${letter}' }`}
                   >
                     {letter}
@@ -154,7 +154,7 @@ const alphabet = Array.from({ length: 26 }, (_, index) =>
               data-name={person.data.name}
               data-description={person.data.description}
               x-show="matches($el.dataset.name, $el.dataset.description)"
-              class="group overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              class="group overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-accent-600"
             >
               <Img
                 src={person.data.image}

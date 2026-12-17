@@ -146,7 +146,7 @@ After:
 
 The main groups:
 
-- `tailwind.config.cjs`: spruce `accent` scale, Spectral/Inter/JetBrains Mono families
+- `src/styles/global.css` (`@theme`): spruce `accent` scale, Spectral/Inter/JetBrains Mono families
 - `src/layouts/base.astro`: fontsource imports, heading font rule, selection/scrollbar
   theming, theme-color
 - `src/components/`: hero, header, footer, theme, cards (blog, project, talk, podcast,

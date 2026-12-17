@@ -1,0 +1,11 @@
+---
+// Server island: social links with live follower counts.
+import SocialLinks from "../sociallinks.astro";
+import { ISLAND_CACHE_CONTROL } from "../../lib/cache";
+import { getSocialStats } from "../../lib/socialstats";
+
+const stats = await getSocialStats();
+Astro.response.headers.set("Cache-Control", ISLAND_CACHE_CONTROL);
+---
+
+<SocialLinks stats={stats} />

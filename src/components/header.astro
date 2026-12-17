@@ -24,7 +24,7 @@ const navLinkClass = (active: boolean) =>
           <button
             type="button"
             x-on:click="isOpen = !isOpen"
-            class="cta-press inline-flex items-center justify-center p-2 rounded-lg text-stone-500 dark:text-stone-400 dark:focus:ring-accent-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent-600"
+            class="cta-press inline-flex items-center justify-center p-2 rounded-lg text-stone-500 dark:text-stone-400 dark:focus:ring-accent-600 focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-accent-600"
             aria-controls="mobile-menu"
             aria-expanded="false"
           >
@@ -46,7 +46,7 @@ const navLinkClass = (active: boolean) =>
         <div
           class="flex-1 flex items-center justify-center lg:items-stretch lg:justify-start"
         >
-          <div class="flex-shrink-0 flex items-center">
+          <div class="shrink-0 flex items-center">
             <Img
               class="block h-8 w-8 rounded-full object-cover"
               src={Logo}
@@ -136,13 +136,13 @@ const navLinkClass = (active: boolean) =>
             x-cloak
             @click="$dispatch('open-command-center')"
             aria-label="Open command center"
-            class="hidden touch:inline-flex items-center justify-center w-11 h-11 rounded-lg text-stone-500 dark:text-stone-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-600"
+            class="hidden touch:inline-flex items-center justify-center w-11 h-11 rounded-lg text-stone-500 dark:text-stone-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent-600"
           >
             <Icon name="mdi:magnify" class="w-6 h-6" aria-hidden="true" />
           </button>
           <a
             href={import.meta.env.BASE_URL + "contact?topic=speaking"}
-            class="cta-press hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent-700 hover:bg-accent-800 text-white text-sm font-semibold whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
+            class="cta-press hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent-700 hover:bg-accent-800 text-white text-sm font-semibold whitespace-nowrap focus:outline-hidden focus:ring-2 focus:ring-accent-600 focus:ring-offset-2 dark:focus:ring-offset-stone-900"
           >
             <Icon name="mdi:microphone" class="w-4 h-4" aria-hidden="true" />
             Invite me to speak

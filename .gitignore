@@ -22,6 +22,10 @@ pnpm-debug.log*
 
 .astro
 package-lock.json
-
+.wrangler/
 
 .pnpm-store/
+
+# wrangler local secrets
+.dev.vars*
+!.dev.vars.example

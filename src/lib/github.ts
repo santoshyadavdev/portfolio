@@ -1,3 +1,6 @@
+import { GITHUB_TOKEN } from "astro:env/server";
+import { cached } from "./cache";
+
 export interface Sponsor {
   login: string;
   name: string | null;
@@ -44,8 +47,16 @@ interface ViewerData {
  * Fetches the list of sponsors (users/orgs that the authenticated user sponsors) from GitHub.
  * Requires GITHUB_TOKEN environment variable with 'read:user' scope.
  */
-export async function getSponsors(): Promise<SponsorsResult> {
-  const token = import.meta.env.GITHUB_TOKEN;
+/** Sponsors change rarely: cache for six hours. */
+export function getSponsors(): Promise<SponsorsResult> {
+  return cached("github:sponsors", fetchSponsors, {
+    ttl: 6 * 60 * 60,
+    shouldCache: (result) => result.sponsors.length > 0,
+  });
+}
+
+async function fetchSponsors(): Promise<SponsorsResult> {
+  const token = GITHUB_TOKEN;
 
   if (!token) {
     console.warn("GITHUB_TOKEN not found. Skipping sponsor data fetch.");

@@ -1,15 +1,13 @@
 import type { APIRoute } from "astro";
+import {
+  AUTOSEND_API_KEY,
+  AUTOSEND_FROM_EMAIL,
+  CONTACT_EMAIL,
+  TURNSTILE_SECRET_KEY,
+} from "astro:env/server";
 
 // This endpoint must be server-rendered to handle POST requests
 export const prerender = false;
-
-// Define the Cloudflare runtime environment type
-interface CloudflareEnv {
-  AUTOSEND_API_KEY?: string;
-  AUTOSEND_FROM_EMAIL?: string;
-  CONTACT_EMAIL?: string;
-  TURNSTILE_SECRET_KEY?: string;
-}
 
 // Turnstile verification response type
 interface TurnstileVerifyResponse {
@@ -17,7 +15,7 @@ interface TurnstileVerifyResponse {
   "error-codes"?: string[];
 }
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   try {
     const data = await request.json();
     const { name, email, message, website, turnstileToken } = data;
@@ -52,19 +50,26 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
 
-    // Get environment variables from Cloudflare runtime or import.meta.env (for local dev)
-    const runtime = (locals as { runtime?: { env?: CloudflareEnv } }).runtime;
-    const env = runtime?.env || {};
+    // Secrets come from the Worker environment at request time (astro:env)
+    const apiKey = AUTOSEND_API_KEY;
+    const recipientEmail = CONTACT_EMAIL || "santosh.yadav198613@gmail.com";
+    const senderEmail = AUTOSEND_FROM_EMAIL;
+    const turnstileSecret = TURNSTILE_SECRET_KEY;
 
-    const apiKey = env.AUTOSEND_API_KEY || import.meta.env.AUTOSEND_API_KEY;
-    const recipientEmail =
-      env.CONTACT_EMAIL ||
-      import.meta.env.CONTACT_EMAIL ||
-      "santosh.yadav198613@gmail.com";
-    const senderEmail =
-      env.AUTOSEND_FROM_EMAIL || import.meta.env.AUTOSEND_FROM_EMAIL;
-    const turnstileSecret =
-      env.TURNSTILE_SECRET_KEY || import.meta.env.TURNSTILE_SECRET_KEY;
+    // Fail closed: never deliver mail without captcha verification in
+    // production. Local dev may run without a Turnstile secret.
+    if (!turnstileSecret && !import.meta.env.DEV) {
+      console.error(
+        "Missing TURNSTILE_SECRET_KEY: refusing to send without captcha verification",
+      );
+      return new Response(
+        JSON.stringify({ error: "Server configuration error" }),
+        {
+          status: 500,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
 
     // Verify Turnstile captcha token
     if (turnstileSecret && turnstileToken) {

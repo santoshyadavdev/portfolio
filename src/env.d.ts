@@ -1,14 +1,10 @@
 /// <reference path="../.astro/types.d.ts" />
 /// <reference types="astro/client" />
 
+// Server secrets are typed through astro:env (see astro.config.mjs).
+// Only public, build-time values remain on import.meta.env.
 interface ImportMetaEnv {
-  readonly GITHUB_TOKEN: string;
-  readonly YOUTUBE_API_KEY?: string;
   readonly PUBLIC_UMAMI_WEBSITE_ID?: string;
-  readonly AUTOSEND_API_KEY?: string;
-  readonly AUTOSEND_FROM_EMAIL?: string;
-  readonly CONTACT_EMAIL?: string;
-  readonly TURNSTILE_SECRET_KEY?: string;
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
 }
 
@@ -27,4 +23,3 @@ interface Window {
   turnstile?: Turnstile;
   applyTheme?: (mode: string) => void;
 }
-

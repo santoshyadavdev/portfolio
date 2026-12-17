@@ -1,3 +1,5 @@
+import { cached, nonEmpty } from "./cache";
+
 import { XMLParser } from "fast-xml-parser";
 
 export interface NewsletterItem {
@@ -38,7 +40,17 @@ interface RssFeed {
  *
  * @returns Array of NewsletterItem objects or empty array on failure
  */
-export async function getNewsletterItems(): Promise<NewsletterItem[]> {
+/** Newsletter issues come out weekly: cache the feed for an hour. */
+export function getNewsletterItems(): Promise<NewsletterItem[]> {
+  return cached("newsletter:items", fetchNewsletterItems, {
+    ttl: 60 * 60,
+    shouldCache: nonEmpty,
+    revive: (items) =>
+      items.map((item) => ({ ...item, pubDate: new Date(item.pubDate) })),
+  });
+}
+
+async function fetchNewsletterItems(): Promise<NewsletterItem[]> {
   const feedUrl = "https://rss.beehiiv.com/feeds/pTujNhmKoB.xml";
 
   try {

@@ -3,8 +3,8 @@ import type { Frontmatter } from "../config";
 import { SiteMetadata } from "../config";
 import Base from "../layouts/base.astro";
 import PageHero from "../components/pagehero.astro";
-import BlueskyPost from "../components/blueskypost.astro";
-import { getBlueskyPosts } from "../lib/bluesky";
+import BlueskyFeed from "../components/islands/blueskyfeed.astro";
+import SkeletonGrid from "../components/islands/skeletongrid.astro";
 
 const frontmatter: Frontmatter = {
   title: "Bluesky Posts",
@@ -14,8 +14,6 @@ const frontmatter: Frontmatter = {
   socialImage: "../images/santosh-og.jpg",
   publishDate: SiteMetadata.buildTime,
 };
-
-const posts = await getBlueskyPosts();
 ---
 
 <Base frontmatter={frontmatter}>
@@ -41,24 +39,14 @@ const posts = await getBlueskyPosts();
         </a>
       </div>
 
-      {
-        posts.length > 0 ? (
-          <div class="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((post) => (
-              <BlueskyPost post={post} />
-            ))}
-          </div>
-        ) : (
-          <div class="mt-6 text-center py-12">
-            <p class="text-base text-stone-500 dark:text-stone-400">
-              No posts to display at this time.
-            </p>
-            <p class="text-sm text-stone-500 dark:text-stone-500 mt-2">
-              Check back later for updates from Bluesky.
-            </p>
-          </div>
-        )
-      }
+      <BlueskyFeed server:defer>
+        <SkeletonGrid
+          slot="fallback"
+          count={6}
+          label="Loading Bluesky posts"
+          class="mt-8 lg:mt-10"
+        />
+      </BlueskyFeed>
     </div>
   </main>
 </Base>
