@@ -28,23 +28,23 @@ const imgHeight = height ? Number(height) : image.height;
 {
   isSvg ? (
     <img
+      {...attrs}
       src={image.src}
       alt={alt!}
       width={imgWidth}
       height={imgHeight}
       loading={loading || "lazy"}
       fetchpriority={fetchpriority}
-      class={attrs.class}
     />
   ) : (
     <Image
+      {...attrs}
       src={image}
       alt={alt!}
       width={imgWidth}
       height={imgHeight}
       loading={loading || "lazy"}
       fetchpriority={fetchpriority}
-      class={attrs.class}
     />
   )
 }
