@@ -1,26 +1,134 @@
 ---
-title: Stop Generating More Code
-description: 
+title: Stop Generating More Code With AI
+description: AI made shipping features cheap, so why are we still not refactoring? Lessons from 18 years of building products, monorepos, and putting coding agents to work on the code we already have.
 author: Santosh Yadav
 publishDate: 2026-10-13
-draft: true
-preview: ../images/2026/stop-generating-more-code.png
-coverSVG: ../images/2026/stop-generating-more-code.png
-socialImage: ../images/2026/stop-generating-more-code.png
+draft: false
+preview: ../images/2026/write-improve-maintain.png
+coverSVG: ../images/2026/write-improve-maintain.png
+socialImage: ../images/2026/write-improve-maintain.png
 categories:
     - AI
 tags:
     - AI
     - Developer Productivity
+    - Refactoring
+    - Monorepo
 ---
 
 import BlogImage from '../../components/blogimage.astro'
 
 import writeImproveMaintain from '../../images/2026/write-improve-maintain.png';
+import coderabbitArchitectureFindings from '../../images/2026/coderabbit-review-architecture-findings.png';
+import coderabbitReviewSummary from '../../images/2026/coderabbit-review-summary.png';
+import refactoringBookCover from '../../images/2026/refactoring-book-cover.png';
+import firstBigAiRefactor from '../../images/2026/first-big-ai-refactor.png';
+import monorepoSkillsFlow from '../../images/2026/monorepo-skills-flow.png';
 
+It has been more than a year since we got better AI models, and the world is not the same. Fewer and fewer people are writing code by hand. I will not say no one, because there are still people who cannot afford an AI subscription, and let's not assume everyone has access to AI.
 
-so the idea is people are using AI to generate more code, but in software we should go from writing code to Improving to maintaining , people are doing maintaining part enough
+But the reality is that once you get used to AI, there is no going back. You get addicted, because we all know that understanding what to build is more important than syntax.
+
+In this post, I am going to talk about my favorite topic, which is refactoring. But before we do that, let's go down memory lane and understand why we are so obsessed with generating more code.
+
+## Obsession with more features
+
+If you think about why we are obsessed with generating more code, it always comes back to what our industry prioritizes. I have been building products for 18 years now, and at every place I have worked, one question was always consistent: why are we not shipping more features?
+
+That's what everyone wanted, and still wants. AI made it much easier. The SOTA models write great code. I know there are people saying AI-generated code is not up to the mark, but believe me, there are many experts who will tell you otherwise.
+
+With the ability to ship features within hours, not months like in the past, the winner is clear. There will always be more code.
+
+## The problem with this intent
+
+You must be wondering, "Santosh, what's the problem here? If AI can ship more features, why are we reading this?"
+
+Those of us who have been in the industry for a long time also understand that, many times, adding features was not the difficult task. Features used to get delayed because some refactoring had to happen before we could ship faster.
 
 <BlogImage src={writeImproveMaintain} alt={`A hand-drawn style diagram in two rows. The top row, labeled "How most of us use AI today", shows a large red "Write code" box with the note "AI makes it easy to generate more", an arrow to a smaller "Improve" box, and a faded dashed arrow to a tiny greyed-out "Maintain" box marked "often skipped". The bottom row, labeled "What software actually needs", shows a small "Write code" box leading to a larger yellow "Improve" box (refactor, test, review), which leads to the largest green "Maintain" box (fix, upgrade, document, and own it for years), with a "repeat" arrow looping from Maintain back to Improve.`} />
 
+I am going to share some real-world examples I have been through in my career, so you can relate to my opinions here. In the end, it's my opinion, just like any other engineer's. You can either agree or disagree.
 
+## Why do we need to change code every year?
+
+Back in 2011, I was working for a company called Capita India. My job as a software engineer was to build and maintain the invoicing and procurement application the IT team had. They used this Windows application to place orders and raise invoices.
+
+When I joined, I was working closely with the team that used the application. The lead of the team asked me, "Why do we need to change the code every time there is a taxation change?"
+
+I had no answer, because I was not aware of how the code was written. So I went to my desk, looked at the code used for the tax calculation, and was literally wondering why.
+
+All the values were hard-coded. Rings a bell? It was not the first or the last time I saw code like that. We don't touch code until it becomes a problem. For most of our careers, many developers were nothing more than coding machines.
+
+I asked the department lead for two weeks and rewrote the entire codebase. I added a few extra screens so the team could configure the tax values every financial year.
+
+Did no one think about doing it earlier? I am sure they did. But what I have seen over the years is that nobody does anything until there is a complaint. An even bigger problem is that the industry always appreciated developers for delivering faster. In simple words, the people who shipped more features were always promoted first.
+
+## Why are we still not refactoring?
+
+For the past seven years, most of my work has been around monorepos. It started with a medium-sized application in 2020, and since then I have been involved in everything from breaking a giant application like ClickUp into monorepos to scaling a whole organization's move to a single monorepo at Celonis.
+
+Most of the time, the problems were almost the same. Often, teams don't understand boundaries, which leads to circular dependencies, builds that run longer than they should, and unrelated projects getting affected by changes.
+
+Even when we knew the issues, the problem was time. I am sure most of us have been in those discussions with a product manager or team lead, raising issues where we needed time to refactor the code. It could be as simple as migrating to a new version of Angular or React, and the answer was probably the same: why? We should be shipping more features.
+
+Every refactoring request was denied because features had higher priority. But if you think about it, why not now? Why are we not refactoring when time is no longer the problem?
+
+## Let's stop (not really)
+
+When I say stop, don't take it literally. The advantage of AI is that you don't need to stop. Agents can work in parallel, but you need to know what they should do.
+
+We all had ideas for refactoring back in the day. We all wanted to jump into those hard issues that were making other developers slow. If you have done refactoring before, you know what needs to be done, so this is your time. Put your agents to work, write the skills, and share them within the team so everyone can ship faster.
+
+Fix the issues that are causing your team headaches. With AI, you will always find one bottleneck after another.
+
+Before AI, the bottleneck was that we didn't have enough time or resources to ship fast. Coding agents pretty much solved this problem and introduced another one: humans cannot review as fast as code is being generated. Our CI is slower, and developers are still stuck somewhere.
+
+## Use your skills to refactor
+
+I started using AI more at work last year. I have been using AI for a long time, but my previous employer had some restrictions, which were lifted around July 2025. We got the green light to experiment with AI tools. I was mostly using GitHub Copilot, and here is what my early experiments looked like.
+
+We were working on a big monorepo with more than 40 apps and 250 libraries. My team's responsibility was to keep the monorepo healthy, and I have talked about it at many conferences (you can find those talks on my [talks page](/talks)). As the codebase had been under development for a long time, we had to refactor a lot. We built this monorepo by moving code from more than 70 repositories, so there was duplicate code, bloated libraries, and many anti-patterns.
+
+Initially, we were planning to do those migrations over quarters, but after we were allowed to use AI, refactoring became fun. We already knew what needed to be done, and even though the models were not that advanced, the output was not that bad.
+
+## My first big experiment
+
+As I mentioned, we were doing some large-scale refactoring to reduce the code and throw away dead code. One day we decided to ask AI to go through two big apps within our monorepo, find code that was already duplicated or could be reused, and create a new shared library. To my surprise, it worked. There were a few build errors, but it was able to extract the code, and it was a success for me.
+
+<BlogImage src={firstBigAiRefactor} alt={`A hand-drawn style diagram titled "Asking AI to clean up two big apps in our monorepo". On the left, App A and App B each contain the same yellow "date utils" and "API client" blocks, a white "feature code" block, and a crossed-out grey dashed "old code" block. Arrows from both apps lead to a blue "AI agent" box that finds duplicated and reusable code, which leads to a green "New shared library" holding "date utils" and "API client", reused by App A and App B. Below it, a pink "a few build errors to fix" box leads to a green "it worked" box. A legend marks yellow as duplicated code and the crossed-out dashed block as dead code, thrown away.`} />
+
+## Monorepo refactor at CodeRabbit
+
+This year I started working at CodeRabbit, and the good thing is we have a monorepo here, something I love to work with. I realized I could put my existing skills to work and started looking for issues I had seen before. To my surprise, it had some of them.
+
+I found places where we were leaking test code into the production build, circular dependencies, and unrelated projects depending on each other. I soon realized I didn't want to do this again in the future, so I decided to combine everything and package it as a skill: [Monorepo Skills](https://monorepo-skills.dev/).
+
+<BlogImage src={monorepoSkillsFlow} alt={`A hand-drawn style diagram titled "Turning the fixes I kept repeating into skills". A pink box lists the issues I kept finding: test code leaking into the prod build, circular dependencies, and unrelated projects depending on each other. An arrow leads to a blue "monorepo-doctor" box, a read-only audit with evidence for every finding. Its findings and report flow down to a yellow "monorepo-boundaries-cleanup" box, which fixes violations in small PRs and stops for your CI report. That leads to a green "Healthy monorepo" box with clean boundaries and CI never weakened, with a "run it again" arrow looping back to monorepo-doctor. Below a dashed line, under "Not in a monorepo yet?", a purple "polyrepo-tax" box prices what split repos cost in bugs, developer time and CI, and leads to a box that plans a monorepo migration only where it pays back. A dark terminal box shows "npx skills add santoshyadavdev/monorepo-doctor", and the footer reads monorepo-skills.dev.`} />
+
+## CodeRabbit review
+
+When I used to review code, I looked for chances to improve the codebase. That meant suggesting architecture improvements and refactoring ideas, like using newer APIs. These were sometimes hard to get accepted, as they were not deemed necessary; they were not new features.
+
+Thanks to CodeRabbit, I can capture such issues as part of its suggestions, and it also lets me auto-fix them. There is no reason to skip refactoring suggestions or architectural improvements anymore, because we are not doing them manually.
+
+<BlogImage src={coderabbitArchitectureFindings} alt="A CodeRabbit review comment on GitHub titled Review comments, with an expanded Architecture Findings section listing two Minor findings: the list-to-write handoff does not preserve the prompt group the user selected, and the repository draft workflow delegates the effective output location to the checkout's filesystem layout." />
+
+<BlogImage src={coderabbitReviewSummary} alt="The summary of the same CodeRabbit review, showing collapsed Architecture Findings (Minor, 2) and Inline Comments (Major, 1 and Minor, 3), a checkbox labeled Ask CodeRabbit to fix comments on this review, and a Prompt to fix all issues section." />
+
+## How do I learn about refactoring?
+
+One question you might be asking right now: how should you learn about refactoring? My first recommendation, and one of the best recommendations you will get from anyone, is Martin Fowler's book [Refactoring](https://martinfowler.com/books/refactoring.html). This book is a gold mine for every engineer. It teaches you how to approach refactoring, and every chapter will help you write a better prompt when it comes to refactoring code.
+
+<BlogImage src={refactoringBookCover} alt="Cover of Refactoring: Improving the Design of Existing Code, Second Edition, by Martin Fowler with contributions by Kent Beck, from the Addison-Wesley Signature Series." />
+
+Another resource I recommend is the [improve-codebase-architecture skill](https://www.aihero.dev/skills-improve-codebase-architecture) by Matt Pocock.
+
+It surveys a codebase for deepening opportunities. These are places where a shallow module (an interface nearly as complex as the thing it hides) could become a deep one. It writes them up as a self-contained HTML report and then [grills](https://www.aihero.dev/ai-coding-dictionary/grilling) you on the one you pick.
+
+It never changes the code. The whole run produces a conversation and one HTML file in your OS temp directory. You do the refactor later, in a separate [session](https://www.aihero.dev/ai-coding-dictionary/session), through your normal build flow. This makes it a survey, not a refactoring tool, so you can run it on a codebase you are not ready to touch yet.
+
+## Conclusion
+
+I hope I was able to convince you to stop generating more code and start refactoring, and that along the way I gave you some ideas on how to approach refactoring in the age of AI.
+
+But remember: if you have already learned how to fix a large codebase or a recurring problem, and have done it many times, ship it as a skill and let your team use it.
