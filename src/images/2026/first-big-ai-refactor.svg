@@ -56,15 +56,14 @@
   <text x="970" y="418" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">reused by App A and App B</text>
 
   <!-- Outcome -->
-  <rect x="800" y="510" width="150" height="90" rx="20" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="3"/>
-  <text x="875" y="550" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">a few build</text>
-  <text x="875" y="578" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">errors to fix</text>
-  <line x1="958" y1="555" x2="996" y2="555" stroke="#1e1e1e" stroke-width="3"/>
-  <path d="M 986 545 L 998 555 L 986 565" stroke="#1e1e1e" stroke-width="3"/>
-  <rect x="1008" y="510" width="132" height="90" rx="20" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="3"/>
-  <text x="1074" y="563" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">it worked</text>
-  <line x1="875" y1="458" x2="875" y2="500" stroke="#999999" stroke-width="2.5" stroke-dasharray="8 8"/>
-  <path d="M 865 490 L 875 503 L 885 490" stroke="#999999" stroke-width="2.5"/>
+  <line x1="970" y1="458" x2="970" y2="496" stroke="#999999" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <path d="M 960 486 L 970 499 L 980 486" stroke="#999999" stroke-width="2.5"/>
+  <rect x="800" y="506" width="340" height="116" rx="20" fill="#ffffff" stroke="#1e1e1e" stroke-width="3" stroke-dasharray="10 7"/>
+  <text x="970" y="540" font-size="18" text-anchor="middle" fill="#c92a2a" stroke="none">never merged, just an experiment</text>
+  <text x="970" y="572" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">but it proved AI can extract</text>
+  <text x="970" y="600" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">duplicate code across apps</text>
+  <text x="970" y="652" font-size="18" text-anchor="middle" fill="#2b8a3e" stroke="none">less to build and test</text>
+  <text x="970" y="676" font-size="18" text-anchor="middle" fill="#2b8a3e" stroke="none">with a build cache</text>
 
   <!-- Legend -->
   <rect x="500" y="692" width="44" height="28" rx="8" fill="#ffec99" stroke="#1e1e1e" stroke-width="2.5"/>
