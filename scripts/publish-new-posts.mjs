@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Publishes blog posts that were added to main: sets `draft: false` and
+// Publishes new blog posts: sets `draft: false` and
 // `publishDate` to the given date (default: today in UTC).
 //
 // Usage: node scripts/publish-new-posts.mjs [--date YYYY-MM-DD] <file>...
