@@ -1,0 +1,70 @@
+name: Publish post
+
+# Add the "publish" label to a pull request to publish the blog posts it adds.
+# The workflow sets `draft: false` and `publishDate` to today (UTC) on the PR
+# branch, then squash-merges the PR, so the publish date is the merge date.
+# It uses the built-in GITHUB_TOKEN; no extra secret is needed.
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: publish-post-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publish:
+    if: >-
+      github.event.label.name == 'publish' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Set draft and publish date on new posts
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          git diff --name-only --diff-filter=A "origin/$BASE_REF...HEAD" -- 'src/content/blog/*.md' 'src/content/blog/*.mdx' > added.txt
+          echo "Posts added in this PR:"
+          cat added.txt
+          if [ -s added.txt ]; then
+            xargs -a added.txt node scripts/publish-new-posts.mjs --date "$(date -u +%F)"
+          fi
+          rm added.txt
+
+      - name: Commit to the PR branch
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if git diff --quiet -- src/content/blog; then
+            echo "Nothing to change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog
+          git commit -m "Set publish date to $(date -u +%F)"
+          git push origin "HEAD:$HEAD_REF"
+
+      - name: Merge the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          # Merge exactly the commit we just pushed, so nothing else slips in.
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$(git rev-parse HEAD)"

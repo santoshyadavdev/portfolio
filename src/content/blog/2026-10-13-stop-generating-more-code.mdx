@@ -1,0 +1,246 @@
+---
+title: Stop Generating More Code With AI
+description: AI made shipping features cheap, so why are we still not refactoring? Lessons from 18 years of building products, monorepos, and putting coding agents to work on the code we already have.
+author: Santosh Yadav
+publishDate: 2026-12-20
+draft: false
+preview: ../images/2026/stop-generating-more-code.png
+coverSVG: ../images/2026/stop-generating-more-code.png
+socialImage: ../images/2026/stop-generating-more-code.png
+categories:
+    - AI
+tags:
+    - AI
+    - Developer Productivity
+    - Refactoring
+    - Monorepo
+---
+
+import BlogImage from '../../components/blogimage.astro'
+
+import writeImproveMaintain from '../../images/2026/write-improve-maintain.png';
+import coderabbitArchitectureFindings from '../../images/2026/coderabbit-review-architecture-findings.png';
+import coderabbitReviewSummary from '../../images/2026/coderabbit-review-summary.png';
+import refactoringBookCover from '../../images/2026/refactoring-book-cover.png';
+import firstBigAiRefactor from '../../images/2026/first-big-ai-refactor.png';
+import monorepoSkillsFlow from '../../images/2026/monorepo-skills-flow.png';
+import badCodeInBadCodeOut from '../../images/2026/bad-code-in-bad-code-out.png';
+import boundariesCleanupWorkflow from '../../images/2026/boundaries-cleanup-workflow.png';
+
+It has been more than a year since we got really good AI models, and the world is not the same. You are shipping more features with AI than ever before. But you are also still fixing bugs, your PRs are piling up in review, and your agent keeps writing the same bad code you were trying to get rid of.
+
+Don't get me wrong. I am not asking you to stop using AI. Once you get used to it, there is no going back, and I am as addicted as you are. Understanding what to build was always more important than syntax.
+
+But here is the thing nobody talks about: your agent learns from your codebase. If your code is messy, it will happily write more mess, faster than any human ever could. For years, we skipped refactoring because we never had the time. Now we finally do, and we are spending it on generating even more code.
+
+So let's talk about my favorite topic, refactoring, and why there has never been a better time to do it. But first, let's understand why we are so obsessed with shipping more features.
+
+## Obsession with more features
+
+I have been building products for 18 years now, and at every place I have worked, one question never changed: why are we not shipping more features?
+
+AI made that much easier. State-of-the-art models write great code, and believe me, there are many experts who will tell you the same. When a feature takes hours instead of months, the winner is clear. There will always be more code.
+
+You must be wondering, "Santosh, what's the problem here?" The problem is that adding features was rarely the hard part. Features got delayed because some refactoring had to happen first, and nobody wanted to pay for it.
+
+<BlogImage src={writeImproveMaintain} alt={`A hand-drawn style diagram in two rows. The top row, labeled "How most of us use AI today", shows a large red "Write code" box with the note "AI makes it easy to generate more", an arrow to a smaller "Improve" box, and a faded dashed arrow to a tiny greyed-out "Maintain" box marked "often skipped". The bottom row, labeled "What software actually needs", shows a small "Write code" box leading to a larger yellow "Improve" box (refactor, test, review), which leads to the largest green "Maintain" box (fix, upgrade, document, and own it for years), with a "repeat" arrow looping from Maintain back to Improve.`} />
+
+## Why do we need to change code every year?
+
+Back in 2011, I was at Capita India, maintaining the invoicing and procurement application our IT team used. One day, the lead of that team asked me, "Why do we need to change the code every time there is a taxation change?"
+
+I had no answer. So I went back to my desk and opened the tax calculation code. All the values were hard-coded. Rings a bell?
+
+I asked for two weeks, rewrote it, and added a few screens so the team could configure the tax values themselves every financial year.
+
+Did no one think of doing it earlier? I am sure they did. But nobody touches code until there is a complaint, and our industry always rewarded the people who shipped more features. In simple words, they were the ones who got promoted first.
+
+## Why are we still not refactoring?
+
+For the past seven years, most of my work has been around monorepos, from breaking a giant application like ClickUp into a monorepo to moving a whole organization to a single monorepo at Celonis. The problems were almost always the same. Teams don't understand boundaries, so you get circular dependencies, slow builds, and unrelated projects breaking each other.
+
+We knew the issues. What we didn't have was time. I am sure you have been in that meeting too, asking your product manager for time to refactor, even for something as simple as an Angular or React upgrade, and hearing the same answer: why? We should be shipping more features.
+
+So why not now? Why are we not refactoring when time is no longer the problem?
+
+## Your code is a problem for agents
+
+And this time, skipping the refactor costs more than it used to.
+
+Your AI agents follow the patterns in your existing code and learn from them. Remember why we wanted to refactor code in the past? So that it was easy to add new features, and so that it was easy to understand.
+
+With AI agents, the second part is taken care of. Believe me, today's models are smart enough to understand complex business logic. My friend [morluto](https://x.com/morluto) even created a library called [REA](https://github.com/morluto/rea), which was only possible because of how advanced these models have become.
+
+But the first part still matters. So what happens when you give bad code to your agents? Of course, you get bad code out. The diagram below sums it up perfectly.
+
+<BlogImage src={badCodeInBadCodeOut} alt={`A hand-drawn style diagram in two rows. The top row, "Bad code in, bad code out", shows a codebase with 3 date helpers, apps importing internals, and dead code nobody removed. An AI agent that learns from what's there produces new PRs with a 4th date helper, one more deep import, and code built on dead code. Review approves them because they look like the old code, and a red arrow loops them back into the codebase: "merged back in: the mess compounds". The bottom row, "Clean code in, clean code out", shows a codebase with one shared date library, clear boundaries, and dead code removed. The same agent produces PRs that reuse the shared library, respect boundaries, and have smaller diffs, which are easy to read and easy to approve. The caption reads "Refactor first, and your agents learn the right patterns."`} />
+
+I experienced this firsthand during my time at Celonis and at CodeRabbit, especially around tests.
+
+We had tests being generated without a single `expect` assertion, and tests that read from `.env`. I was wondering what the hell this useless code was and why it was being generated. The problem was that we already had tests with the same patterns, and the AI agent was just copying our homework.
+
+## Let's stop (not really)
+
+Before AI, the bottleneck was that we didn't have enough time or resources to ship fast. Coding agents pretty much solved that and introduced a new one: humans cannot review as fast as code is being generated. Our CI is slower, developers are still stuck somewhere, and every extra generated PR makes that queue longer.
+
+So should we stop? When I say stop, don't take it literally. The advantage of AI is that you don't need to stop. Agents can work in parallel, but you need to know what they should do.
+
+We all had ideas for refactoring back in the day. We all wanted to jump into those hard issues that were making other developers slow. If you have done refactoring before, you know what needs to be done, so this is your time. Put your agents to work, write the skills, and share them within the team so everyone can ship faster.
+
+Fix the issues that are causing your team headaches. With AI, you will always find one bottleneck after another.
+
+## Use your skills to refactor
+
+My previous employer lifted its restrictions on AI tools around July 2025, and I was mostly using GitHub Copilot. We had a monorepo with more than 40 apps and 250 libraries, built by moving code from more than 70 repositories, so there was plenty of duplicate code, bloated libraries, and anti-patterns. Keeping it healthy was my team's job, and I have talked about it at many conferences (you can find those talks on my [talks page](/talks)).
+
+We had planned to do those migrations over quarters. With AI, refactoring became fun. We already knew what needed to be done, and even though the models were not that advanced back then, the output was not that bad.
+
+## My first big experiment
+
+As I mentioned, we were doing some large-scale refactoring to reduce the code and throw away dead code. One day, we decided to ask AI to go through two big apps within our monorepo, find code that was already duplicated or could be reused, and create a new shared library. To my surprise, it worked. There were a few build errors, but it was able to extract the code.
+
+To be clear, this was just an experiment, and we never merged it. The real win was proving that an agent could find and extract duplicate code across apps, a job we had planned to spend quarters on. And extracting duplicate code is not just about having less code. We were using a build cache, so once shared code lives in one library, a change to it rebuilds and retests that library and the projects that actually depend on it, and everything else is a cache hit. Less duplicate code meant less to build and test on every change.
+
+<BlogImage src={firstBigAiRefactor} alt={`A hand-drawn style diagram titled "Asking AI to clean up two big apps in our monorepo". On the left, App A and App B each contain the same yellow "date utils" and "API client" blocks, a white "feature code" block, and a crossed-out grey dashed "old code" block. Arrows from both apps lead to a blue "AI agent" box that finds duplicated and reusable code, which leads to a green "New shared library" holding "date utils" and "API client", reused by App A and App B. Below it, a box reads "never merged, but it proved AI can extract duplicate code", with a note: "less to build and test with a build cache". A legend marks yellow as duplicated code and the crossed-out dashed block as dead code, thrown away.`} />
+
+## Monorepo refactor at CodeRabbit
+
+This year I started working at CodeRabbit, and the good thing is we have a monorepo here, something I love to work with. I realized I could put my existing skills to work and started looking for issues I had seen before. To my surprise, it had some of them.
+
+I found places where we were leaking test code into the production build, circular dependencies, unrelated projects depending on each other, and caches getting invalidated by the wrong inputs. I soon realized I didn't want to do this again in the future, so I decided to combine everything and package it as a skill: [Monorepo Skills](https://monorepo-skills.dev/).
+
+<BlogImage src={monorepoSkillsFlow} alt={`A hand-drawn style diagram titled "Turning the fixes I kept repeating into skills". A pink box lists the issues I kept finding: test code leaking into the prod build, circular dependencies, unrelated projects depending on each other, and caches invalidated by the wrong inputs. An arrow leads to a blue "monorepo-doctor" box, a read-only audit with evidence for every finding. Its findings and report flow down to a yellow "monorepo-boundaries-cleanup" box, which fixes violations in small PRs and stops for your CI report. That leads to a green "Healthy monorepo" box with clean boundaries and CI never weakened, with a "run it again" arrow looping back to monorepo-doctor. Below a dashed line, under "Not in a monorepo yet?", a purple "polyrepo-tax" box prices what split repos cost in bugs, developer time and CI, and leads to a box that plans a monorepo migration only where it pays back. A dark terminal box shows "npx skills add santoshyadavdev/monorepo-doctor", and the footer reads monorepo-skills.dev.`} />
+
+### What one fix was worth
+
+Here is the cache fix, with the package names changed. Test code was leaking here too, just not into a production bundle. This time the tests were leaking into the build cache inputs.
+
+In Turborepo, a task's cache hash is computed from its inputs, and the default inputs for `build` are every file in the package that Git tracks. That includes test files. So editing a single `*.test.ts` file changed the package's `build` hash, and because every dependent package's `build` depends on it through `^build`, the whole chain rebuilt, re-typechecked, re-linted and re-tested, even though no build output had changed.
+
+The fix was a few lines in `turbo.json`, excluding test files from the `build` inputs:
+
+```json
+{
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.test.ts",
+        "!**/*.test.tsx",
+        "!**/*.test.mts",
+        "!**/*.test.mjs",
+        "!**/*.test.js"
+      ]
+    }
+  }
+}
+```
+
+The patterns list explicit extensions instead of a broad `*.test.*` glob on purpose. Test helpers like `*.test.helpers.ts`, type tests like `*.test-d.ts`, and `test-support/` folders can be imported by built code, so they stay build inputs. The package's own `test`, `typecheck` and `lint` tasks still see the edit, because their inputs did not change. And if a package's own `turbo.json` overrides `build` with `$TURBO_DEFAULT$` instead of extending the root config, it needs the same exclusions, or the fix silently skips that package.
+
+To measure it, I edited one test file and ran `turbo run build typecheck lint test --dry=json` before and after the change, counting the tasks whose hash changed:
+
+| Test file edited in | Tasks rehashed before | Tasks rehashed after | Packages affected |
+| --- | --- | --- | --- |
+| `packages/shared-types` | 263 of 339 | 3 | 56 to 1 |
+| `packages/core-runtime` | 147 of 269 | 3 | 33 to 1 |
+| `web-app` (root-level `*.test.ts`) | 25 | 3 | not applicable |
+
+After the change, only the edited package's own `test`, `typecheck` and `lint` tasks rehash. Source changes still invalidate builds, as they should.
+
+Rehashing fewer tasks is nice, but what developers feel is wall-clock time. I ran a filtered build of `packages/shared-types` and everything that depends on it (56 packages and 108 tasks) with and without the change, on a 10-CPU Mac with no remote cache:
+
+```bash
+turbo run build --filter=...@acme/shared-types
+```
+
+| Scenario | Before | After |
+| --- | --- | --- |
+| Warm build | 203s | 179s |
+| No-op rebuild | 19s | 17s |
+| Rebuild after editing one test file | 157s | 14s |
+
+The first two rows are within normal run-to-run variance, which is what you would expect: the fix does not make builds faster, it stops unnecessary ones. The last row is the one that matters. Editing a test file went from a two-and-a-half-minute rebuild to 14 seconds, about 11 times faster, saving 143 seconds every time someone touches a test. Each scenario ran only once, so treat the exact numbers as rough, but the gap is too big to be noise.
+
+And this is exactly the kind of fix nobody gets time for, because it is not a feature. It is also the kind of problem the task-caching checks in monorepo-doctor look for: cache keys whose inputs rebuild too often.
+
+## Start with one audit and one small PR
+
+You don't need a big refactoring project to get started. My advice is to start with one read-only audit, then fix one finding in one small PR. Here is how I would do it with Monorepo Skills.
+
+### Install the skills
+
+```bash
+npx skills add santoshyadavdev/monorepo-doctor
+```
+
+This installs all three skills for any agent that supports Agent Skills, such as Claude Code, GitHub Copilot CLI, Cursor, or Codex.
+
+### Run one read-only audit
+
+Remember the unrelated projects depending on each other? The most common version of that problem is a shared package that depends on an app. When that happens, every consumer of the package inherits the app's build graph. Paste this prompt into your agent:
+
+```text
+Audit the monorepo for shared packages (under packages/) that depend on an app or service, either directly or transitively.
+
+1. For every package.json under packages/, list the workspace dependencies that point to apps/*, services, or other non-package workspaces.
+2. Search source for imports of app modules. Use `git grep` with a pathspec rather than recursive grep. Search for both package-name imports and relative paths that escape the package.
+3. For each hit, record the importing file, the imported symbol, and whether it is used as a type or at runtime.
+4. Group the hits by root cause:
+    - a schema or generated types
+    - test support
+    - constants or headers
+    - real logic
+5. Rank the groups by how many consumers they unblock and how much build-graph weight they remove.
+
+Measure the improvement by comparing `turbo run build --dry=json --filter=<pkg>` before and after. Count tasks and dependency edges. Report numbers, not estimates. Do not change any code.
+```
+
+Two lines in that prompt do most of the work. "Do not change any code" keeps the first run safe, so you can point it at a codebase you are not ready to touch yet. "Report numbers, not estimates" gives you something concrete to show your team lead, instead of another "we need time to refactor" conversation.
+
+### Fix one batch in one small PR
+
+Once you have the report, hand the top-ranked group to `monorepo-boundaries-cleanup`, the skill that actually edits code. It fixes one batch at a time with the least invasive change, opens a small PR, and then stops for you to review, never merging and never weakening CI to get green:
+
+<BlogImage src={boundariesCleanupWorkflow} alt={`A hand-drawn style diagram titled "monorepo-boundaries-cleanup: one batch, one small PR". A blue "monorepo-doctor report" box feeds into a row of five steps: 1. Measure (count violations and add a baseline if there is none), 2. Plan one batch (one root cause or one import pair), 3. Implement (surgical changes, least invasive fix per violation), 4. Verify (linter, scoped typecheck, tests of affected workspaces), and 5. Open PR, then stop (states the CI impact and what remains). Step 5 leads down to a pink "You review and merge once CI is green" box, and an arrow labeled "6. Repeat: re-measure and plan the next batch" loops back to Measure. When the baseline is empty, a dashed arrow leads to a green "Make the linter strict so it cannot come back" box. Red text notes the hard rules: the agent never weakens CI or merges, and apps never depend on other apps. A note reads "Each PR is small enough to review in a few minutes."`} />
+
+To kick off a batch, the prompt can be as short as this:
+
+```text
+Use monorepo-boundaries-cleanup to fix the next batch: deep imports from apps/admin into packages/db.
+```
+
+That's the loop: audit, one small PR, review it, merge it, and run the audit again. Each PR is small enough to review in a few minutes, which matters when reviewing is already the bottleneck.
+
+## CodeRabbit review
+
+Back when I reviewed code by hand, I looked for chances to improve the codebase. That meant suggesting architecture improvements and refactoring ideas, like using newer APIs. These were often hard to get accepted because they were not seen as necessary. They were not new features.
+
+Thanks to CodeRabbit, I can capture such issues as part of its suggestions, and it also lets me auto-fix them. There is no reason to skip refactoring suggestions or architectural improvements anymore, because we no longer have to do them by hand.
+
+<BlogImage src={coderabbitArchitectureFindings} alt="A CodeRabbit review comment on GitHub titled Review comments, with an expanded Architecture Findings section listing two Minor findings: the list-to-write handoff does not preserve the prompt group the user selected, and the repository draft workflow delegates the effective output location to the checkout's filesystem layout." />
+
+<BlogImage src={coderabbitReviewSummary} alt="The summary of the same CodeRabbit review, showing collapsed Architecture Findings (Minor, 2) and Inline Comments (Major, 1 and Minor, 3), a checkbox labeled Ask CodeRabbit to fix comments on this review, and a Prompt to fix all issues section." />
+
+## How do I learn about refactoring?
+
+One question you might be asking right now: how should you learn about refactoring? My first recommendation, and one of the best recommendations you will get from anyone, is Martin Fowler's book [Refactoring](https://martinfowler.com/books/refactoring.html). This book is a gold mine for every engineer. It teaches you how to approach refactoring, and every chapter will help you write a better prompt when it comes to refactoring code.
+
+<BlogImage src={refactoringBookCover} alt="Cover of Refactoring: Improving the Design of Existing Code, Second Edition, by Martin Fowler with contributions by Kent Beck, from the Addison-Wesley Signature Series." />
+
+Another resource I recommend is Matt Pocock's [improve-codebase-architecture skill](https://www.aihero.dev/skills-improve-codebase-architecture). Point it at a codebase, and it looks for shallow modules, the ones whose interface is almost as complicated as the code behind it, and suggests where they could become deeper and simpler to use. You get the findings as an HTML report, and then the agent [grills](https://www.aihero.dev/ai-coding-dictionary/grilling) you on the one you want to tackle.
+
+What I like most is that it is read-only. It never touches your code, so you can run it on a codebase you are not ready to change yet, and do the actual refactor later in a separate [session](https://www.aihero.dev/ai-coding-dictionary/session). It fits nicely with the read-only audit approach I described above.
+
+## Conclusion
+
+For most of my career, refactoring lost to features because we never had the time. That excuse is gone. Your agents can write a feature in hours, and they can just as easily untangle the code that has been slowing your team down for years.
+
+The difference now is that skipping it costs more. Your agents learn from your codebase, so every shortcut you leave in place gets copied into the next PR, and the one after that. The cleaner your code, the better your agents get, and the faster your team can review what they write.
+
+So here is my ask. This week, pick one thing that has been annoying your team: the slow build, the duplicated helpers, or the test that rebuilds everything. Run one read-only audit, and fix one finding in one small PR. That's it.
+
+And if you have already fixed the same problem a few times, don't keep it in your head. Ship it as a skill and let your team use it. That's exactly how Monorepo Skills started.
+
+The best code your agents will ever write starts with the code you already have. Stop generating more of it. Start making it better.

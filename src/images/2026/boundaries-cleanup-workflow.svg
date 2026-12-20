@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="1200" height="720" fill="#fffce8" stroke="none"/>
+
+  <text x="60" y="58" font-size="26" fill="#1e1e1e" stroke="none">monorepo-boundaries-cleanup: one batch, one small PR</text>
+
+  <!-- input -->
+  <rect x="60" y="95" width="250" height="64" rx="18" fill="#d0ebff" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="185" y="135" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">monorepo-doctor report</text>
+  <line x1="150" y1="165" x2="150" y2="218" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 140 208 L 150 221 L 160 208" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- hard rules -->
+  <text x="360" y="120" font-size="19" fill="#c92a2a" stroke="none">Hard rules: the agent never weakens CI or merges,</text>
+  <text x="360" y="148" font-size="19" fill="#c92a2a" stroke="none">and apps never depend on other apps</text>
+
+  <!-- 1 Measure -->
+  <rect x="60" y="230" width="180" height="150" rx="22" fill="#ffffff" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="150" y="272" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">1. Measure</text>
+  <text x="150" y="308" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">count violations</text>
+  <text x="150" y="332" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">and add a baseline</text>
+  <text x="150" y="356" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">if there is none</text>
+
+  <line x1="246" y1="305" x2="276" y2="305" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 266 295 L 278 305 L 266 315" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- 2 Plan one batch -->
+  <rect x="285" y="230" width="180" height="150" rx="22" fill="#ffec99" stroke="#1e1e1e" stroke-width="3.5"/>
+  <text x="375" y="272" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">2. Plan</text>
+  <text x="375" y="300" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">one batch</text>
+  <text x="375" y="334" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">one root cause</text>
+  <text x="375" y="358" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">or one import pair</text>
+
+  <line x1="471" y1="305" x2="501" y2="305" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 491 295 L 503 305 L 491 315" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- 3 Implement -->
+  <rect x="510" y="230" width="180" height="150" rx="22" fill="#ffffff" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="600" y="272" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">3. Implement</text>
+  <text x="600" y="308" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">surgical changes,</text>
+  <text x="600" y="332" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">least invasive fix</text>
+  <text x="600" y="356" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">per violation</text>
+
+  <line x1="696" y1="305" x2="726" y2="305" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 716 295 L 728 305 L 716 315" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- 4 Verify -->
+  <rect x="735" y="230" width="180" height="150" rx="22" fill="#ffffff" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="825" y="272" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">4. Verify</text>
+  <text x="825" y="308" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">linter, scoped</text>
+  <text x="825" y="332" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">typecheck, tests of</text>
+  <text x="825" y="356" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">affected workspaces</text>
+
+  <line x1="921" y1="305" x2="951" y2="305" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 941 295 L 953 305 L 941 315" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- 5 Open the PR, then stop -->
+  <rect x="960" y="230" width="180" height="150" rx="22" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="4"/>
+  <text x="1050" y="272" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">5. Open PR,</text>
+  <text x="1050" y="300" font-size="24" text-anchor="middle" fill="#1e1e1e" stroke="none">then stop</text>
+  <text x="1050" y="334" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">states the CI impact</text>
+  <text x="1050" y="358" font-size="16" text-anchor="middle" fill="#1e1e1e" stroke="none">and what remains</text>
+
+  <line x1="1050" y1="386" x2="1050" y2="440" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 1040 430 L 1050 443 L 1060 430" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- human step -->
+  <rect x="840" y="450" width="300" height="90" rx="20" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="990" y="488" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">You review and merge</text>
+  <text x="990" y="518" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">once CI is green</text>
+
+  <!-- 6 Repeat loop -->
+  <path d="M 834 495 L 163 495 Q 150 495 150 482 L 150 391" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 140 400 L 150 387 L 160 400" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="490" y="482" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">6. Repeat: re-measure and plan the next batch</text>
+
+  <!-- end state -->
+  <line x1="990" y1="546" x2="990" y2="590" stroke="#999999" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <path d="M 980 581 L 990 594 L 1000 581" stroke="#999999" stroke-width="2.5"/>
+  <text x="1006" y="574" font-size="16" fill="#777777" stroke="none">baseline empty</text>
+  <rect x="840" y="600" width="300" height="80" rx="20" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="990" y="634" font-size="21" text-anchor="middle" fill="#1e1e1e" stroke="none">Make the linter strict</text>
+  <text x="990" y="662" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">so it cannot come back</text>
+
+  <!-- footer note -->
+  <text x="60" y="610" font-size="20" fill="#1e1e1e" stroke="none">Each PR is small enough</text>
+  <text x="60" y="640" font-size="20" fill="#1e1e1e" stroke="none">to review in a few minutes.</text>
+  <text x="60" y="690" font-size="18" fill="#777777" stroke="none">monorepo-skills.dev</text>
+</svg>

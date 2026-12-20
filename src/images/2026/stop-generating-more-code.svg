@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Cover palette from src/lib/og-image.ts: bg #1c1917, accent #2f5d46, white, #e5e5e5, #9ca3af -->
+  <rect width="1200" height="630" fill="#1c1917" stroke="none"/>
+
+  <!-- Title block -->
+  <text x="70" y="190" font-size="68" fill="#ffffff" stroke="none">Stop generating</text>
+  <text x="70" y="275" font-size="68" fill="#6fbf8f" stroke="none">more code</text>
+  <path d="M 72 296 C 180 288, 290 300, 392 290" stroke="#2f5d46" stroke-width="6"/>
+  <text x="70" y="360" font-size="68" fill="#ffffff" stroke="none">with AI</text>
+
+  <text x="72" y="440" font-size="27" fill="#e5e5e5" stroke="none">Refactor first, and your agents</text>
+  <text x="72" y="476" font-size="27" fill="#e5e5e5" stroke="none">learn the right patterns.</text>
+
+  <text x="72" y="566" font-size="24" fill="#9ca3af" stroke="none">Santosh Yadav</text>
+
+  <!-- Top row: bad code in -->
+  <text x="680" y="150" font-size="22" fill="#9ca3af" stroke="none">Bad code in</text>
+  <rect x="680" y="168" width="130" height="86" rx="18" fill="#292524" stroke="#9ca3af" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="745" y="205" font-size="19" text-anchor="middle" fill="#e5e5e5" stroke="none">messy</text>
+  <text x="745" y="232" font-size="19" text-anchor="middle" fill="#e5e5e5" stroke="none">codebase</text>
+  <line x1="818" y1="211" x2="846" y2="211" stroke="#9ca3af" stroke-width="3"/>
+  <path d="M 837 202 L 848 211 L 837 220" stroke="#9ca3af" stroke-width="3"/>
+  <rect x="855" y="168" width="130" height="86" rx="18" fill="#292524" stroke="#e5e5e5" stroke-width="3"/>
+  <text x="920" y="219" font-size="22" text-anchor="middle" fill="#ffffff" stroke="none">AI agent</text>
+  <line x1="993" y1="211" x2="1021" y2="211" stroke="#9ca3af" stroke-width="3"/>
+  <path d="M 1012 202 L 1023 211 L 1012 220" stroke="#9ca3af" stroke-width="3"/>
+  <rect x="1030" y="168" width="110" height="86" rx="18" fill="#292524" stroke="#9ca3af" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="1085" y="205" font-size="19" text-anchor="middle" fill="#e5e5e5" stroke="none">more</text>
+  <text x="1085" y="232" font-size="19" text-anchor="middle" fill="#e5e5e5" stroke="none">mess</text>
+  <path d="M 1085 260 L 1085 280 Q 1085 290 1075 290 L 755 290 Q 745 290 745 280 L 745 262" stroke="#9ca3af" stroke-width="3"/>
+  <path d="M 736 272 L 745 259 L 754 272" stroke="#9ca3af" stroke-width="3"/>
+  <text x="915" y="316" font-size="18" text-anchor="middle" fill="#9ca3af" stroke="none">the mess compounds</text>
+
+  <line x1="680" y1="350" x2="1140" y2="350" stroke="#44403c" stroke-width="2" stroke-dasharray="12 10"/>
+
+  <!-- Bottom row: clean code in -->
+  <text x="680" y="400" font-size="22" fill="#6fbf8f" stroke="none">Clean code in</text>
+  <rect x="680" y="418" width="130" height="86" rx="18" fill="#2f5d46" stroke="#6fbf8f" stroke-width="3"/>
+  <text x="745" y="455" font-size="19" text-anchor="middle" fill="#ffffff" stroke="none">refactored</text>
+  <text x="745" y="482" font-size="19" text-anchor="middle" fill="#ffffff" stroke="none">codebase</text>
+  <line x1="818" y1="461" x2="846" y2="461" stroke="#6fbf8f" stroke-width="3"/>
+  <path d="M 837 452 L 848 461 L 837 470" stroke="#6fbf8f" stroke-width="3"/>
+  <rect x="855" y="418" width="130" height="86" rx="18" fill="#292524" stroke="#e5e5e5" stroke-width="3"/>
+  <text x="920" y="469" font-size="22" text-anchor="middle" fill="#ffffff" stroke="none">AI agent</text>
+  <line x1="993" y1="461" x2="1021" y2="461" stroke="#6fbf8f" stroke-width="3"/>
+  <path d="M 1012 452 L 1023 461 L 1012 470" stroke="#6fbf8f" stroke-width="3"/>
+  <rect x="1030" y="418" width="110" height="86" rx="18" fill="#2f5d46" stroke="#6fbf8f" stroke-width="3"/>
+  <text x="1085" y="455" font-size="19" text-anchor="middle" fill="#ffffff" stroke="none">better</text>
+  <text x="1085" y="482" font-size="19" text-anchor="middle" fill="#ffffff" stroke="none">code</text>
+  <text x="915" y="540" font-size="18" text-anchor="middle" fill="#6fbf8f" stroke="none">small PRs, easy to review</text>
+</svg>

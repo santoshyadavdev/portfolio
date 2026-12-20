@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Chalkboard SE', 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', cursive" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="1200" height="760" fill="#fffce8" stroke="none"/>
+
+  <text x="60" y="60" font-size="26" fill="#1e1e1e" stroke="none">Turning the fixes I kept repeating into skills</text>
+
+  <!-- Issues -->
+  <rect x="60" y="110" width="330" height="330" rx="24" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="3.5"/>
+  <text x="225" y="152" font-size="26" text-anchor="middle" fill="#1e1e1e" stroke="none">Issues I kept finding</text>
+  <rect x="85" y="170" width="280" height="60" rx="14" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+  <text x="225" y="196" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">test code leaking</text>
+  <text x="225" y="218" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">into the prod build</text>
+  <rect x="85" y="238" width="280" height="60" rx="14" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+  <text x="225" y="274" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">circular dependencies</text>
+  <rect x="85" y="306" width="280" height="60" rx="14" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+  <text x="225" y="332" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">unrelated projects</text>
+  <text x="225" y="354" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">depending on each other</text>
+  <rect x="85" y="374" width="280" height="60" rx="14" fill="#ffffff" stroke="#1e1e1e" stroke-width="2.5"/>
+  <text x="225" y="400" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">cache invalidated by</text>
+  <text x="225" y="422" font-size="17" text-anchor="middle" fill="#1e1e1e" stroke="none">the wrong inputs</text>
+
+  <!-- issues -> doctor -->
+  <line x1="398" y1="190" x2="448" y2="180" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 437 170 L 450 180 L 440 193" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- monorepo-doctor -->
+  <rect x="460" y="110" width="380" height="140" rx="24" fill="#d0ebff" stroke="#1e1e1e" stroke-width="3.5"/>
+  <text x="650" y="160" font-size="28" text-anchor="middle" fill="#1e1e1e" stroke="none">monorepo-doctor</text>
+  <text x="650" y="196" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">read-only audit</text>
+  <text x="650" y="224" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">with evidence for every finding</text>
+
+  <!-- doctor -> cleanup -->
+  <line x1="650" y1="256" x2="650" y2="292" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 640 282 L 650 295 L 660 282" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="668" y="281" font-size="18" fill="#1e1e1e" stroke="none">findings + report</text>
+
+  <!-- monorepo-boundaries-cleanup -->
+  <rect x="460" y="300" width="380" height="140" rx="24" fill="#ffec99" stroke="#1e1e1e" stroke-width="3.5"/>
+  <text x="650" y="348" font-size="25" text-anchor="middle" fill="#1e1e1e" stroke="none">monorepo-boundaries-cleanup</text>
+  <text x="650" y="386" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">fixes violations in small PRs</text>
+  <text x="650" y="414" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">and stops for your CI report</text>
+
+  <!-- cleanup -> healthy -->
+  <line x1="848" y1="370" x2="890" y2="344" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 876 340 L 892 343 L 887 358" stroke="#1e1e1e" stroke-width="3"/>
+
+  <!-- Healthy monorepo -->
+  <rect x="900" y="200" width="240" height="200" rx="26" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="4"/>
+  <text x="1020" y="266" font-size="34" text-anchor="middle" fill="#1e1e1e" stroke="none">Healthy</text>
+  <text x="1020" y="306" font-size="34" text-anchor="middle" fill="#1e1e1e" stroke="none">monorepo</text>
+  <text x="1020" y="346" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">clean boundaries,</text>
+  <text x="1020" y="372" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">CI never weakened</text>
+
+  <!-- re-audit loop -->
+  <path d="M 1020 194 C 1020 120, 930 112, 848 150" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 858 138 L 846 151 L 863 156" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="975" y="118" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">run it again</text>
+
+  <line x1="60" y1="485" x2="1140" y2="485" stroke="#bbbbbb" stroke-width="2" stroke-dasharray="12 10"/>
+
+  <!-- polyrepo-tax -->
+  <text x="60" y="535" font-size="24" fill="#1e1e1e" stroke="none">Not in a monorepo yet?</text>
+  <rect x="60" y="560" width="380" height="140" rx="24" fill="#e5dbff" stroke="#1e1e1e" stroke-width="3.5"/>
+  <text x="250" y="610" font-size="28" text-anchor="middle" fill="#1e1e1e" stroke="none">polyrepo-tax</text>
+  <text x="250" y="648" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">prices what split repos cost</text>
+  <text x="250" y="676" font-size="20" text-anchor="middle" fill="#1e1e1e" stroke="none">in bugs, developer time and CI</text>
+
+  <line x1="450" y1="630" x2="505" y2="630" stroke="#1e1e1e" stroke-width="3"/>
+  <path d="M 494 620 L 507 630 L 494 640" stroke="#1e1e1e" stroke-width="3"/>
+
+  <rect x="515" y="580" width="360" height="100" rx="20" fill="#ffffff" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="695" y="622" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">plans a monorepo migration</text>
+  <text x="695" y="654" font-size="22" text-anchor="middle" fill="#1e1e1e" stroke="none">only where it pays back</text>
+
+  <!-- install -->
+  <rect x="915" y="580" width="225" height="100" rx="16" fill="#1e1e1e" stroke="#1e1e1e" stroke-width="3"/>
+  <g font-family="Menlo, Monaco, 'Courier New', monospace" font-size="15" fill="#fffce8" stroke="none">
+    <text x="935" y="614">npx skills add</text>
+    <text x="935" y="638">santoshyadavdev/</text>
+    <text x="935" y="662">monorepo-doctor</text>
+  </g>
+  <text x="1140" y="735" font-size="20" text-anchor="end" fill="#1e1e1e" stroke="none">monorepo-skills.dev</text>
+</svg>
