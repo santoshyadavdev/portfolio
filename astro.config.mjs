@@ -127,7 +127,7 @@ export default defineConfig({
         codeFontFamily: "inherit",
       },
     }),
-    mdx(),
+    mdx({ gfm: true }),
     alpinejs(),
     icon(),
   ],
