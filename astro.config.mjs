@@ -1,4 +1,4 @@
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, sessionDrivers } from "astro/config";
 import icon from "astro-icon";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
@@ -10,6 +10,12 @@ import cloudflare from "@astrojs/cloudflare";
 import expressiveCode from "astro-expressive-code";
 
 export default defineConfig({
+  // The site does not use Astro sessions. Without a driver, the Cloudflare
+  // adapter adds a SESSION KV binding with no namespace id, which breaks
+  // preview uploads (`wrangler versions upload`).
+  session: {
+    driver: sessionDrivers.null(),
+  },
   adapter: cloudflare({
     prerenderEnvironment: "node",
     routes: {
