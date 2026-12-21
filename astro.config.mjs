@@ -28,6 +28,12 @@ export default defineConfig({
       {
         name: "node-native-modules",
         enforce: "pre",
+        // Only stub native modules in the Worker bundle. OG images are
+        // prerendered in Node ("prerender" environment), which needs the real
+        // @resvg/resvg-js; stubbing it there produced empty PNGs.
+        applyToEnvironment(environment) {
+          return environment.name !== "prerender";
+        },
         resolveId(id) {
           if (id === "@resvg/resvg-js" || id.startsWith("@resvg/resvg-js-")) {
             return "\0resvg-stub";
