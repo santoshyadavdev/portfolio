@@ -11,7 +11,7 @@ const { base, prev, next } = Astro.props;
 ---
 
 <dl
-  class="mt-12 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-6 border-t border-stone-200 pt-6 dark:border-stone-700"
+  class="mt-12 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row gap-6 border-t border-stone-200 pt-6 dark:border-stone-700"
 >
   {
     prev && (
@@ -24,7 +24,7 @@ const { base, prev, next } = Astro.props;
             class="inline-block rounded-lg px-1 text-base font-semibold text-accent-700 hover:text-accent-800 hover:bg-accent-100 dark:text-accent-300 dark:hover:text-white dark:hover:bg-accent-700 break-words"
             href={base + prev.id}
           >
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true">←</span>{" "}
             {prev.data.title}
           </a>
         </dd>
@@ -42,7 +42,7 @@ const { base, prev, next } = Astro.props;
             class="inline-block rounded-lg px-1 text-base font-semibold text-accent-700 hover:text-accent-800 hover:bg-accent-100 dark:text-accent-300 dark:hover:text-white dark:hover:bg-accent-700 break-words"
             href={base + next.id}
           >
-            {next.data.title}
+            {next.data.title}{" "}
             <span aria-hidden="true">→</span>
           </a>
         </dd>
