@@ -24,5 +24,7 @@
         "./node_modules/photoswipe/dist/types/lightbox/lightbox.d.ts"
       ]
     }
-  }
+  },
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", ".cloudflare"]
 }

@@ -135,7 +135,7 @@ const alphabet = Array.from({ length: 26 }, (_, index) =>
           aria-live="polite"
           aria-atomic="true"
         >
-          <span x-text="filteredCount()">{people.length}</span> of {people.length}
+          <span x-text="filteredCount()">{people.length}</span> of {people.length}{" "}
           people I've met
         </p>
         <p
@@ -176,6 +176,7 @@ const alphabet = Array.from({ length: 26 }, (_, index) =>
             </a>
           ))
         }
+        </div>
       </div>
     </div>
   </main>

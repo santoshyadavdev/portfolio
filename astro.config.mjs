@@ -8,11 +8,12 @@ import rehypeExternalLinks from "rehype-external-links";
 import { remarkReadingTime } from "./remark-plugins/remark-reading-time.mjs";
 import cloudflare from "@astrojs/cloudflare";
 import expressiveCode from "astro-expressive-code";
+import { unified } from "@astrojs/markdown-remark";
 
 export default defineConfig({
   // The site does not use Astro sessions. Without a driver, the Cloudflare
   // adapter adds a SESSION KV binding with no namespace id, which breaks
-  // preview uploads (`wrangler versions upload`).
+  // preview uploads (`cf deploy`).
   session: {
     driver: sessionDrivers.null(),
   },
@@ -144,12 +145,14 @@ export default defineConfig({
     icon(),
   ],
   markdown: {
-    remarkPlugins: [remarkReadingTime],
-    rehypePlugins: [
-      [
-        rehypeExternalLinks,
-        { target: "_blank", rel: ["noopener", "noreferrer"] },
+    processor: unified({
+      remarkPlugins: [remarkReadingTime],
+      rehypePlugins: [
+        [
+          rehypeExternalLinks,
+          { target: "_blank", rel: ["noopener", "noreferrer"] },
+        ],
       ],
-    ],
+    }),
   },
 });

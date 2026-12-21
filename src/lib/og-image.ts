@@ -80,6 +80,8 @@ export async function generateOGImage(params: OGImageParams): Promise<Buffer> {
         style: {
           height: "100%",
           width: "100%",
+          // newer satori defaults to content-box; keep the padding inside 1200x630
+          boxSizing: "border-box",
           display: "flex",
           flexDirection: "column",
           backgroundColor: DARK_BG,
